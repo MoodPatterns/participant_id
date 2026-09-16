@@ -100,6 +100,32 @@ class _PageGetBirthdayState extends State<PageGetBirthday> {
                           pi.birthDay = value;
                         });
                       },
+                      theme: DatePickerPlusTheme(
+                        headerTheme: HeaderTheme(
+                          leadingDateTextStyle: theme.textTheme.titleMedium?.copyWith(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        daysPickerTheme: DaysPickerTheme(
+                          enabledCellsTextStyle: theme.textTheme.titleLarge?.copyWith(
+                            color: theme.colorScheme.onSurface,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        monthsPickerTheme: MonthsPickerTheme(
+                          enabledCellsTextStyle: theme.textTheme.titleLarge?.copyWith(
+                            color: theme.colorScheme.onSurface,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        yearsPickerTheme: YearsPickerTheme(
+                          enabledCellsTextStyle: theme.textTheme.titleLarge?.copyWith(
+                            color: theme.colorScheme.onSurface,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                      ),
                     ),
                   )
                 ],
