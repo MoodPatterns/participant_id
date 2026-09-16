@@ -119,7 +119,7 @@ class _PageGetBirthdayState extends State<PageGetBirthday> {
                             fontWeight: FontWeight.normal,
                           ),
                           disabledCellsTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
-                            color: (theme.brightness == Brightness.dark ? Colors.white : Colors.black).withValues(alpha: 0.3),
+                            color: theme.brightness == Brightness.dark ? Colors.white54 : Colors.black26,
                             fontWeight: FontWeight.normal,
                           ),
                           selectedCellTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
@@ -132,6 +132,10 @@ class _PageGetBirthdayState extends State<PageGetBirthday> {
                             color: theme.brightness == Brightness.dark ? Colors.white : Colors.black87,
                             fontWeight: FontWeight.normal,
                           ),
+                          disabledCellsTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: theme.brightness == Brightness.dark ? Colors.white54 : Colors.black26,
+                            fontWeight: FontWeight.normal,
+                          ),
                           selectedCellTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
                             color: theme.colorScheme.onPrimary,
                             fontWeight: FontWeight.bold,
@@ -140,6 +144,10 @@ class _PageGetBirthdayState extends State<PageGetBirthday> {
                         yearsPickerTheme: YearsPickerTheme(
                           enabledCellsTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
                             color: theme.brightness == Brightness.dark ? Colors.white : Colors.black87,
+                            fontWeight: FontWeight.normal,
+                          ),
+                          disabledCellsTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: theme.brightness == Brightness.dark ? Colors.white54 : Colors.black26,
                             fontWeight: FontWeight.normal,
                           ),
                           selectedCellTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
