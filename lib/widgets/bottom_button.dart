@@ -39,7 +39,10 @@ class BottomButton extends StatelessWidget {
                 ),
               ) : ElevatedButton(
                 key: const ValueKey(false),
-                style: ElevatedButton.styleFrom(backgroundColor: theme.colorScheme.surface, foregroundColor: theme.disabledColor,),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.brightness == Brightness.dark ? Colors.white10 : Colors.black12,
+                  foregroundColor: theme.brightness == Brightness.dark ? Colors.white38 : Colors.black38,
+                ),
                 onPressed: (){},
                 child: Padding(
                   padding: EdgeInsets.all(layoutProperties.edgeInsets/2),

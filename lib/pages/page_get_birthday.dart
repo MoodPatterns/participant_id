@@ -108,21 +108,43 @@ class _PageGetBirthdayState extends State<PageGetBirthday> {
                           ),
                         ),
                         daysPickerTheme: DaysPickerTheme(
-                          enabledCellsTextStyle: theme.textTheme.titleLarge?.copyWith(
-                            color: theme.colorScheme.onSurface,
+                          daysOfTheWeekTheme: DaysOfTheWeekTheme(
+                            textStyle: (theme.textTheme.labelLarge ?? const TextStyle()).copyWith(
+                              color: theme.brightness == Brightness.dark ? Colors.white : Colors.black87,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          enabledCellsTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: theme.brightness == Brightness.dark ? Colors.white : Colors.black87,
                             fontWeight: FontWeight.normal,
+                          ),
+                          disabledCellsTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: (theme.brightness == Brightness.dark ? Colors.white : Colors.black).withValues(alpha: 0.3),
+                            fontWeight: FontWeight.normal,
+                          ),
+                          selectedCellTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: theme.colorScheme.onPrimary,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                         monthsPickerTheme: MonthsPickerTheme(
-                          enabledCellsTextStyle: theme.textTheme.titleLarge?.copyWith(
-                            color: theme.colorScheme.onSurface,
+                          enabledCellsTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: theme.brightness == Brightness.dark ? Colors.white : Colors.black87,
                             fontWeight: FontWeight.normal,
+                          ),
+                          selectedCellTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: theme.colorScheme.onPrimary,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                         yearsPickerTheme: YearsPickerTheme(
-                          enabledCellsTextStyle: theme.textTheme.titleLarge?.copyWith(
-                            color: theme.colorScheme.onSurface,
+                          enabledCellsTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: theme.brightness == Brightness.dark ? Colors.white : Colors.black87,
                             fontWeight: FontWeight.normal,
+                          ),
+                          selectedCellTextStyle: (theme.textTheme.titleLarge ?? const TextStyle()).copyWith(
+                            color: theme.colorScheme.onPrimary,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
