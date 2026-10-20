@@ -1,1 +1,3 @@
-
+- Technische Generalüberholung der Bibliotheken und des Flutter SDKs für mehr Stabilität.
+- Unterstützung für neueste Mobilbetriebssysteme.
+- Fehlerbehebungen und allgemeine Performance-Optimierungen.

@@ -12,7 +12,7 @@ Diese Anwendung wandelt Ihre Daten in eine Teilnehmer-ID um, ohne dass sie Ihr G
 
 Sie können sogar Ihren Internetzugang abschalten, während Sie die App benutzen, um besonders sicher zu sein.
 
-# Reproduzierbar & stabil
+# Reproduzierbar & Stabil
 Dieselben Eingaben ergeben immer dieselbe Teilnehmerkennung, und wir haben alle Fragen ausdrücklich so ausgewählt, dass die Antworten für Erwachsene über die Zeit hinweg stabil sind.
 
 Sie brauchen sich Ihre Kennung nicht zu merken, denn Sie, und nur Sie, können sie jederzeit neu generieren.

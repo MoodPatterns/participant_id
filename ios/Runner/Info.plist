@@ -51,6 +51,7 @@
 		<array>
 			<string>en</string>
 			<string>de</string>
+			<string>es</string>
 		</array>
 		<key>UIStatusBarHidden</key>
 		<true/>

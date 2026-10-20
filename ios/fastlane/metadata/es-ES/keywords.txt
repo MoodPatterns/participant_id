@@ -1,1 +1,1 @@
-investigación, id, participante
+id participante,id anonima,investigacion,psicologia,estudio,privacidad
