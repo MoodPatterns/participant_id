@@ -1,0 +1,91 @@
+default_platform(:ios)
+
+platform :ios do
+  before_all do
+    @api_key = app_store_connect_api_key(
+      key_id: "7436Q8Q6RV",
+      issuer_id: "603dd8b8-4331-49b6-914f-2ad97bc45c21",
+      key_filepath: "fastlane/AuthKey_7436Q8Q6RV.p8"
+    )
+  end
+
+  desc "Check connection to App Store Connect"
+  lane :check_connection do
+    build_num = app_store_build_number(
+      api_key: @api_key,
+      app_identifier: "info.moodpatterns.participantId"
+    )
+    UI.success("Successfully connected to App Store Connect! Latest build number: #{build_num}")
+  end
+
+  desc "Download App Store metadata and listing info"
+  lane :download_metadata do
+    sh("fastlane deliver download_metadata --app_identifier info.moodpatterns.participantId --api_key_path api_key.json --force")
+  end
+
+  desc "Upload all App Store metadata"
+  lane :upload_metadata do
+    deliver(
+      app_identifier: "info.moodpatterns.participantId",
+      api_key: @api_key,
+      skip_binary_upload: true,
+      skip_screenshots: true,
+      skip_metadata: false,
+      precheck_include_in_app_purchases: false,
+      ignore_language_directory_validation: true,
+      force: true
+    )
+  end
+
+  desc "Build and upload build to TestFlight"
+  lane :beta do
+    get_provisioning_profile(
+      api_key: @api_key,
+      app_identifier: "info.moodpatterns.participantId",
+      force: true
+    )
+    profile_name = lane_context[SharedValues::SIGH_NAME]
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "Runner",
+      export_method: "app-store",
+      export_options: {
+        provisioningProfiles: {
+          "info.moodpatterns.participantId" => profile_name
+        }
+      },
+      xcargs: "-allowProvisioningUpdates CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=\"Apple Distribution\" TREE_SHAKE_ICONS=false PROVISIONING_PROFILE_SPECIFIER=\"#{profile_name}\" CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES"
+    )
+    upload_to_testflight(
+      api_key: @api_key
+    )
+  end
+
+  desc "Build and deploy to App Store"
+  lane :deploy do
+    get_provisioning_profile(
+      api_key: @api_key,
+      app_identifier: "info.moodpatterns.participantId",
+      force: true
+    )
+    profile_name = lane_context[SharedValues::SIGH_NAME]
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "Runner",
+      export_method: "app-store",
+      export_options: {
+        provisioningProfiles: {
+          "info.moodpatterns.participantId" => profile_name
+        }
+      },
+      xcargs: "-allowProvisioningUpdates CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=\"Apple Distribution\" TREE_SHAKE_ICONS=false PROVISIONING_PROFILE_SPECIFIER=\"#{profile_name}\" CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES"
+    )
+    upload_to_app_store(
+      api_key: @api_key,
+      skip_screenshots: true,
+      force: true,
+      precheck_include_in_app_purchases: false,
+      ignore_language_directory_validation: true
+    )
+  end
+end

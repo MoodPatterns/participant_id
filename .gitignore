@@ -42,3 +42,18 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Fastlane / Store credentials & temporary signing/build artifacts
+*.mobileprovision
+*.cer
+*.certSigningRequest
+*.p12
+*.ipa
+*.app.dSYM.zip
+report.xml
+fastlane/report.xml
+fastlane/Preview.html
+play-service-account.json
+api_key.json
+*.p8
+

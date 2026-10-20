@@ -1,0 +1,32 @@
+default_platform(:android)
+
+platform :android do
+  desc "Download Google Play Store metadata and listing info"
+  lane :download_metadata do
+    sh("fastlane supply init --json_key play-service-account.json --package_name info.moodpatterns.participant_id")
+  end
+
+  desc "Upload metadata to Google Play Store"
+  lane :upload_metadata do
+    supply(
+      package_name: "info.moodpatterns.participant_id",
+      json_key: "fastlane/play-service-account.json",
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_images: false,
+      skip_upload_screenshots: false,
+      skip_upload_changelogs: true
+    )
+  end
+
+  desc "Deploy a new version to Google Play Store"
+  lane :deploy do |options|
+    target_track = options[:track] || "production"
+    upload_to_play_store(
+      package_name: "info.moodpatterns.participant_id",
+      json_key: "fastlane/play-service-account.json",
+      track: target_track,
+      aab: "../build/app/outputs/bundle/release/app-release.aab"
+    )
+  end
+end

@@ -1,0 +1,4 @@
+- Modernized core libraries and Flutter SDK for improved stability and performance.
+- Full support for Android 16 (Target SDK 36).
+- Fixed internal issues to ensure compatibility with the latest mobile devices and web browsers.
+- General technical overhaul for a smoother user experience.

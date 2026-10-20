@@ -1,0 +1,23 @@
+Diese Open-Source-Anwendung soll die psychologische Forschung unterstützen und die Privatsphäre der Studienteilnehmer schützen, indem sie sichere, anonyme und stabile Teilnehmerkennungen generiert.
+
+# Sicher
+Um Ihre Daten zu schützen, verwenden wir die branchenübliche Verschlüsselungsmethode MD5. MD5 ist eine weit verbreitete kryptografische Hash-Funktion, die Ihre Daten in eine eindeutige alphanumerische Zeichenfolge umwandelt. Damit wird sichergestellt, dass Ihre Daten vertraulich und fälschungssicher bleiben.
+
+Sobald Ihre Daten verschlüsselt sind, ist der resultierende Hash unumkehrbar. Das bedeutet, dass die ursprünglichen Daten nicht aus dem Hash abgeleitet werden können. Es gibt keine Möglichkeit, die Originaldaten aus dem Hash zurückzuentwickeln.
+
+# Anonym
+Um die Privatsphäre zu gewährleisten, werden keine Daten gespeichert oder über das Internet gesendet.
+
+Diese Anwendung wandelt Ihre Daten in eine Teilnehmer-ID um, ohne dass sie Ihr Gerät verlassen. Niemand außer Ihnen wird jemals herausfinden, was Sie eingegeben haben.
+
+Sie können sogar Ihren Internetzugang abschalten, während Sie die App benutzen, um besonders sicher zu sein.
+
+# Reproduzierbar & stabil
+Dieselben Eingaben ergeben immer dieselbe Teilnehmerkennung, und wir haben alle Fragen ausdrücklich so ausgewählt, dass die Antworten für Erwachsene über die Zeit hinweg stabil sind.
+
+Sie brauchen sich Ihre Kennung nicht zu merken, denn Sie, und nur Sie, können sie jederzeit neu generieren.
+
+# Open Source
+Diese App ist vollständig quelloffen, und die gesamte Codebasis steht auf GitHub zur öffentlichen Einsichtnahme zur Verfügung: https://github.com/MoodPatterns/participant_id
+
+Das bedeutet, dass Sie die Freiheit haben, den Code selbst zu prüfen, zu untersuchen und zu verifizieren, um Vertrauen in seine Sicherheit und Zuverlässigkeit zu gewinnen.

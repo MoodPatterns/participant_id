@@ -1,0 +1,5 @@
+
+- Grundlegende technische Generalüberholung der Bibliotheken und des Flutter SDKs für mehr Stabilität.
+- Volle Unterstützung für Android 16 (Target SDK 36).
+- Interne Fehlerbehebungen für eine bessere Kompatibilität mit modernen Smartphones und Browsern.
+- Optimierte Performance und Zuverlässigkeit der gesamten Anwendung.
