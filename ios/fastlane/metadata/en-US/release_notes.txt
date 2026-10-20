@@ -1,3 +1,3 @@
-- Modernized core libraries and Flutter SDK for improved stability and performance.
-- Full support for Android 16 and iOS 18 compatibility.
-- Bug fixes and general performance improvements.
+- Added "More Tools for Data Nerds" page to discover other privacy-first health apps.
+- Added full Spanish language support.
+- Updated store metadata and app localizations.

@@ -1,3 +1,3 @@
-- Actualización de bibliotecas principales y Flutter SDK para mayor estabilidad.
-- Compatibilidad con los últimos sistemas operativos móviles.
-- Corrección de errores y optimizaciones de rendimiento.
+- Nueva sección "Más herramientas" para descubrir otras aplicaciones centradas en la privacidad.
+- Compatibilidad completa con el idioma español.
+- Actualización de metadatos de la tienda y traducciones.
