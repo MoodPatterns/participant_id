@@ -19,9 +19,9 @@ tasks.register("clean", Delete) {
 
 subprojects {
     project.ext {
-        compileSdkVersion = 36
+        compileSdkVersion = 37
         buildToolsVersion = "35.0.0"
         minSdkVersion = 21
-        targetSdkVersion = 36
+        targetSdkVersion = 37
     }
 }
