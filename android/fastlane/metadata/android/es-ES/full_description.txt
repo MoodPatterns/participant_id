@@ -1,0 +1,23 @@
+Esta aplicación de código abierto tiene como objetivo apoyar la investigación psicológica y proteger la privacidad de los participantes del estudio generando Ids de participante seguras, anónimas y estables.
+
+# Segura
+Para proteger sus datos, empleamos el método de cifrado estándar MD5. MD5 es una función hash criptográfica ampliamente utilizada que convierte su información en una cadena alfanumérica única. Garantiza que sus datos se mantengan confidenciales y a prueba de manipulaciones.
+
+Una vez cifrada su información, el hash resultante es irreversible. Esto significa que los datos originales no pueden derivarse del hash. No hay forma de revertir los datos originales a partir del hash.
+
+# Anónima
+Para garantizar la privacidad, no se almacenan ni envían datos por Internet.
+
+Esta aplicación convierte sus datos en una Id de participante sin que ninguno de ellos salga de su dispositivo. Nadie más que usted sabrá lo que ha ingresado.
+
+Incluso puede desactivar su acceso a Internet mientras usa la aplicación para mayor seguridad.
+
+# Reproducible y estable
+Las mismas entradas siempre producirán la misma Id de participante, y hemos seleccionado explícitamente todas las preguntas para que tengan respuestas estables en el tiempo para los adultos.
+
+No necesita recordar su Id porque usted, y solo usted, puede volver a generarla en cualquier momento.
+
+# Código abierto
+¡Esta aplicación es completamente de código abierto y todo el código fuente está disponible públicamente en GitHub: https://github.com/MoodPatterns/participant_id
+
+Esto significa que tiene la libertad de revisar, inspeccionar y verificar el código por sí mismo para tener plena confianza en su seguridad y fiabilidad.

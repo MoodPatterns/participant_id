@@ -39,6 +39,7 @@ void main() async {
     supportedLocales: const [
       Locale('en'),
       Locale('de'),
+      Locale('es'),
     ],
     path: 'assets/translations',
     // <-- change the path of the translation files

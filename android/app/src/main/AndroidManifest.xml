@@ -3,6 +3,7 @@
         android:label="participant_id"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:localeConfig="@xml/locales_config"
         android:extractNativeLibs="false">
         <activity
             android:name=".MainActivity"
