@@ -56,5 +56,13 @@
   "version_build_": "Version: {v} (Build: {b})",
   "your_qr_": "Id as QR-code:",
   "your_mnemonic_": "Id as BIP39 Mnemonic:",
-  "your_participant_id_": "Your Participant Id:"
+  "your_participant_id_": "Your Participant Id:",
+  "more_apps": "More Tools for Data Nerds",
+  "more_apps_subtitle": "Mental Health Apps from data nerds for data nerds.",
+  "more_apps_description": "Looking to track more of your life locally? Here are a few other privacy-first tools I've built.",
+  "mood_patterns_promo": "Track what is going on in your life and find patterns in how you feel – without worrying about what happens to your data.",
+  "egao_promo": "Boost your mood, relieve stress, and build a healthy daily habit! Egao automatically tracks your smiles and sends timely reminders to keep you smiling every day.",
+  "night_hark_promo": "Local, privacy-first sleep sound recorder and environment audio classifier. Track snoring, coughs, and ambient noise levels.",
+  "ekde_promo": "ekde = since [Esperanto]. It matters how we use our time. Ekde helps you track how you spend it with custom time tracking and flexible statistics.",
+  "open_in_store": "Open in store"
 }

@@ -56,5 +56,13 @@
   "version_build_": "Versión: {v} (Compilación: {b})",
   "your_qr_": "Id como código QR:",
   "your_mnemonic_": "Id como mnemónico BIP39:",
-  "your_participant_id_": "Su Id de participante:"
+  "your_participant_id_": "Su Id de participante:",
+  "more_apps": "Más herramientas para apasionados de los datos",
+  "more_apps_subtitle": "Aplicaciones de salud mental hechas por apasionados de los datos para apasionados de los datos.",
+  "more_apps_description": "¿Quieres registrar más aspectos de tu vida de forma local? Aquí tienes otras herramientas enfocadas en la privacidad que he creado.",
+  "mood_patterns_promo": "Sigue lo que sucede en tu vida y encuentra patrones en cómo te sientes, sin preocuparte por lo que sucede con tus datos.",
+  "egao_promo": "¡Mejora tu estado de ánimo, reduce el estrés y crea un hábito saludable! Egao rastrea automáticamente tus sonrisas y te envía recordatorios para mantener la sonrisa cada día.",
+  "night_hark_promo": "Grabador de sonidos de sueño y clasificador de audio ambiental local y privado. Registra roncados, tos y niveles de ruido.",
+  "ekde_promo": "ekde = desde [Esperanto]. La forma en que utilizamos nuestro tiempo es importante. Ekde te ayuda a controlar cómo lo gastas con un registro de tiempo flexible y estadísticas.",
+  "open_in_store": "Abrir en la tienda"
 }

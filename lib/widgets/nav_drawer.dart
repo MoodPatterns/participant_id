@@ -1,22 +1,22 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart' hide Trans;
 import 'package:get_it/get_it.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import '../pages/page_about.dart';
-import '../pages/page_theme.dart';
-import '../utils/helper_functions/string_utils.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart' hide Trans;
-import 'package:easy_localization/easy_localization.dart';
 import 'package:participant_id/pages/page_start.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-
 import '../enums/nav_drawer_enum.dart';
+import '../pages/page_about.dart';
+import '../pages/page_more_apps.dart';
+import '../pages/page_theme.dart';
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/string_utils.dart';
 
 class NavDrawer extends StatelessWidget {
   final NavDrawerEnum selected;
@@ -69,7 +69,6 @@ class NavDrawer extends StatelessWidget {
                     ? Get.back()
                     : Get.offAll(const PageStart(), transition: Transition.fadeIn);
                 Get.back();
-
               },
             ),
           ),
@@ -84,7 +83,7 @@ class NavDrawer extends StatelessWidget {
                 bottomRight: Radius.circular(50),
               )),
               selected: selected == NavDrawerEnum.theme,
-              selectedTileColor: Theme.of(context).focusColor,
+              selectedTileColor: theme.focusColor,
               onTap: () {
                 selected == NavDrawerEnum.theme
                     ? Get.back()
@@ -93,30 +92,54 @@ class NavDrawer extends StatelessWidget {
               },
             ),
           ),
-
-          ListTile(
-            title: const Text('about').tr(),
-            leading: const Icon(Icons.info),
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.only(
-              topRight: Radius.circular(50),
-              bottomRight: Radius.circular(50),
-            )),
-            onTap: () {
-              selected == NavDrawerEnum.about
-                  ? Get.back()
-                  : Get.to(() => const PageAbout(),
-                  transition: Transition.fadeIn);
-            },
+          Padding(
+            padding: EdgeInsets.only(right: layoutProperties.edgeInsets),
+            child: ListTile(
+              title: const Text('more_apps').tr(),
+              leading: const Icon(Icons.apps),
+              shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                topRight: Radius.circular(50),
+                bottomRight: Radius.circular(50),
+              )),
+              selected: selected == NavDrawerEnum.moreApps,
+              selectedTileColor: theme.focusColor,
+              onTap: () {
+                selected == NavDrawerEnum.moreApps
+                    ? Get.back()
+                    : Get.to(() => const PageMoreApps(),
+                        transition: Transition.fadeIn);
+              },
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(right: layoutProperties.edgeInsets),
+            child: ListTile(
+              title: const Text('about').tr(),
+              leading: const Icon(Icons.info),
+              shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                topRight: Radius.circular(50),
+                bottomRight: Radius.circular(50),
+              )),
+              selected: selected == NavDrawerEnum.about,
+              selectedTileColor: theme.focusColor,
+              onTap: () {
+                selected == NavDrawerEnum.about
+                    ? Get.back()
+                    : Get.to(() => const PageAbout(),
+                        transition: Transition.fadeIn);
+              },
+            ),
           ),
           ListTile(
             title: const Text('privacy_policy').tr(),
             leading: const Icon(Icons.policy),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(50),
-                  bottomRight: Radius.circular(50),
-                )),
+              topRight: Radius.circular(50),
+              bottomRight: Radius.circular(50),
+            )),
             onTap: () {
               launchUrl(Uri.parse('privacy_policy_url'.tr()));
             },
@@ -126,9 +149,9 @@ class NavDrawer extends StatelessWidget {
             leading: const Icon(Icons.code),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(50),
-                  bottomRight: Radius.circular(50),
-                )),
+              topRight: Radius.circular(50),
+              bottomRight: Radius.circular(50),
+            )),
             onTap: () {
               launchUrl(Uri.parse('https://github.com/MoodPatterns/participant_id'));
             },
@@ -149,29 +172,19 @@ class NavDrawer extends StatelessWidget {
               contactSupport();
             },
           ),
-
         ],
       ),
     );
   }
 
-
-  // var version = "0.0";
-  // var pub = await rootBundle.loadString("pubspec.yaml");
-  // var yaml = await loadYaml(pub);
-  // version = yaml["version"];
-
-
-
   Future<void> contactSupport() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     var body = "device_info".tr();
 
-
-    if(kIsWeb){
+    if (kIsWeb) {
       var browserInfo = await deviceInfo.webBrowserInfo;
       body =
-      "$body: ${browserInfo.platform} ${browserInfo.browserName} ${browserInfo.language}";
+          "$body: ${browserInfo.platform} ${browserInfo.browserName} ${browserInfo.language}";
     } else if (Platform.isIOS) {
       IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
       body =

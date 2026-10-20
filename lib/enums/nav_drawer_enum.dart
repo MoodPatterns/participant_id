@@ -1,5 +1,6 @@
-enum NavDrawerEnum{
+enum NavDrawerEnum {
   home,
   theme,
-  about
+  moreApps,
+  about,
 }
