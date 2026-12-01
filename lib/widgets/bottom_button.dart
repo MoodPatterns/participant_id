@@ -16,49 +16,44 @@ class BottomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-   
-    return Padding(
-      padding:  EdgeInsets.all(layoutProperties.edgeInsets,),
-      child: Row(
-        children: [
-          const Spacer(),
-          Tooltip(
+    final disabledBg = theme.brightness == Brightness.dark
+        ? Colors.white10
+        : Colors.black12;
+    final disabledFg = theme.brightness == Brightness.dark
+        ? Colors.white38
+        : Colors.black38;
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.all(layoutProperties.edgeInsets),
+        child: Center(
+          heightFactor: 1,
+          child: Tooltip(
             message: isActive ? '' : message ?? 'input_missing'.tr(),
             child: AnimatedSwitcher(
               duration: MyDurations.animationNormal,
-              child: isActive ? ElevatedButton(
-                key: const ValueKey(true),
-                style: ElevatedButton.styleFrom(backgroundColor: theme.primaryColor, foregroundColor: theme.colorScheme.onPrimary,),
-                onPressed: onPressed,
-                child: Padding(
-                  padding: EdgeInsets.all(layoutProperties.edgeInsets/2),
-                  child: Text(
-                    text,
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
-                  ),
-                ),
-              ) : ElevatedButton(
-                key: const ValueKey(false),
+              child: ElevatedButton(
+                key: ValueKey(isActive),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.brightness == Brightness.dark ? Colors.white10 : Colors.black12,
-                  foregroundColor: theme.brightness == Brightness.dark ? Colors.white38 : Colors.black38,
+                  backgroundColor: theme.primaryColor,
+                  foregroundColor: theme.colorScheme.onPrimary,
+                  disabledBackgroundColor: disabledBg,
+                  disabledForegroundColor: disabledFg,
                 ),
-                onPressed: (){},
+                onPressed: isActive ? onPressed : null,
                 child: Padding(
-                  padding: EdgeInsets.all(layoutProperties.edgeInsets/2),
+                  padding: EdgeInsets.all(layoutProperties.edgeInsets / 2),
                   child: Text(
                     text,
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),
             ),
           ),
-          const Spacer(),
-        ],
+        ),
       ),
     );
   }
-
-
 }

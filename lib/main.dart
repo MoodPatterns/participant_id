@@ -15,11 +15,8 @@ import 'package:participant_id/utils/services/theme_service_hive.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // required to hide top bar during  splash on iOS
-  SystemChrome.setEnabledSystemUIMode(
-    SystemUiMode.manual,
-    overlays: [SystemUiOverlay.bottom, SystemUiOverlay.top],
-  );
+  // Enable edge-to-edge display across Android form factors and iOS.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   await EasyLocalization.ensureInitialized();
 

@@ -11,125 +11,132 @@ import '../utils/helper_functions/navigation_utils.dart';
 import '../widgets/nav_drawer.dart';
 import '../widgets/page_body.dart';
 
-class PageAbout extends StatelessWidget {
-
+class PageAbout extends StatefulWidget {
   const PageAbout({super.key});
 
   @override
+  State<PageAbout> createState() => _PageAboutState();
+}
+
+class _PageAboutState extends State<PageAbout> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    ThemeData theme = Theme.of(context);
+    final ThemeData theme = Theme.of(context);
+    final mq = MediaQuery.of(context);
+    final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    final ScrollController scrollController = ScrollController();
-
-    var mq = MediaQuery.of(context);
-
-    var layoutProperties = AppData.layoutProperties(mq.size.width);
-
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          leading: Builder(
-            builder: (context) => // Ensure Scaffold is in context
-                IconButton(
-                    icon: const Icon(Icons.menu),
-                    onPressed: () => Scaffold.of(context).openDrawer()),
+    return Scaffold(
+      appBar: AppBar(
+        leading: Builder(
+          builder: (context) => // Ensure Scaffold is in context
+              IconButton(
+            icon: const Icon(Icons.menu),
+            onPressed: () => Scaffold.of(context).openDrawer(),
           ),
-          title: const Text("app_name").tr(),
         ),
-        drawer: const NavDrawer(
-          selected: NavDrawerEnum.about,
-        ),
-        body: Padding(
+        title: const Text('app_name').tr(),
+      ),
+      drawer: const NavDrawer(
+        selected: NavDrawerEnum.about,
+      ),
+      body: SafeArea(
+        top: false,
+        child: Padding(
           padding: EdgeInsets.all(layoutProperties.edgeInsets),
           child: PageBody(
             constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
-            controller: scrollController,
+            controller: _scrollController,
             child: SingleChildScrollView(
-              controller: scrollController,
+              controller: _scrollController,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(
-                    height: 120.0 * layoutProperties.textScalingFactor,
+                    height: 120.0,
                     child: SvgPicture.asset('assets/images/misc/icon.svg'),
                   ),
                   SizedBox(height: layoutProperties.edgeInsets),
                   Text(
                     'app_name',
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     style: theme.textTheme.titleLarge,
                   ).tr(),
                   Text(
                     'version_build_',
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     style: theme.textTheme.labelMedium,
                   ).tr(namedArgs: {
                     'v': GetIt.I<PackageInfo>().version,
-                    'b': GetIt.I<PackageInfo>().buildNumber
+                    'b': GetIt.I<PackageInfo>().buildNumber,
                   }),
                   SizedBox(height: layoutProperties.edgeInsets),
                   Text(
                     '©2023 Bernhard Piskernik',
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     style: theme.textTheme.titleSmall,
                   ),
                   SizedBox(height: layoutProperties.edgeInsets * 2),
                   Text(
                     'contact',
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     style: theme.textTheme.titleMedium,
                   ).tr(),
                   SizedBox(height: layoutProperties.edgeInsets),
                   Text(
                     'Mood Patterns',
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     style: theme.textTheme.labelLarge,
                   ),
                   Text(
                     'Bernhard Piskernik',
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     style: theme.textTheme.titleSmall,
                   ),
                   SizedBox(height: layoutProperties.edgeInsets),
-                  GestureDetector(
+                  InkWell(
                     onTap: () {
                       launchUrl(Uri(
                         scheme: 'mailto',
                         path: 'contact@moodpatterns.info',
                       ));
                     },
-                    child: MouseRegion(
-                      cursor: SystemMouseCursors.click,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
                         children: [
                           const Icon(Icons.email),
                           SizedBox(width: layoutProperties.edgeInsets / 2),
-                          Text(
-                            'contact@moodpatterns.info',
-                            style: theme.textTheme.bodyMedium,
-                            textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
+                          Expanded(
+                            child: Text(
+                              'contact@moodpatterns.info',
+                              style: theme.textTheme.bodyMedium,
+                            ),
                           ),
                         ],
                       ),
                     ),
                   ),
                   SizedBox(height: layoutProperties.edgeInsets / 2),
-                  GestureDetector(
+                  InkWell(
                     onTap: () {
                       launchUrl(Uri.parse('https://www.moodpatterns.info'));
                     },
-                    child: MouseRegion(
-                      cursor: SystemMouseCursors.click,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
                         children: [
                           const Icon(Icons.home),
                           SizedBox(width: layoutProperties.edgeInsets / 2),
-                          Text(
-                            'www.moodpatterns.info',
-                            style: theme.textTheme.bodyMedium!
-                                .copyWith(decoration: TextDecoration.underline),
-                            textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
+                          Expanded(
+                            child: Text(
+                              'www.moodpatterns.info',
+                              style: theme.textTheme.bodyMedium!.copyWith(
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -141,30 +148,29 @@ class PageAbout extends StatelessWidget {
                     children: [
                       const Icon(Icons.location_pin),
                       SizedBox(width: layoutProperties.edgeInsets / 2),
-                      Text(
-                        'Ernst-Melchior-Gasse 10\n1020 Vienna\nAUSTRIA',
-                        style: theme.textTheme.bodyMedium!,
-                        textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
+                      Expanded(
+                        child: Text(
+                          'Ernst-Melchior-Gasse 10\n1020 Vienna\nAUSTRIA',
+                          style: theme.textTheme.bodyMedium!,
+                        ),
                       ),
                     ],
                   ),
                   SizedBox(height: layoutProperties.edgeInsets * 3),
                   MaterialButton(
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          NavigationUtils.fadeRoute(
-                            LicensePage(
-                              applicationName: 'app_name'.tr(),
-                              applicationVersion:
-                                  GetIt.I<PackageInfo>().version,
-                            ),
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        NavigationUtils.fadeRoute(
+                          LicensePage(
+                            applicationName: 'app_name'.tr(),
+                            applicationVersion:
+                                GetIt.I<PackageInfo>().version,
                           ),
-                        );
-                      },
-                      child: Text(
-                        'library_licenses',
-                        textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
-                      ).tr())
+                        ),
+                      );
+                    },
+                    child: const Text('library_licenses').tr(),
+                  ),
                 ],
               ),
             ),

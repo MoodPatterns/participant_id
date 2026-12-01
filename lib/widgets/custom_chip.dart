@@ -73,26 +73,32 @@ class CustomChip extends StatelessWidget {
                   ),
                 ),
                 AnimatedSwitcher(
-                    duration: MyDurations.animationNormal,
+                  duration: MyDurations.animationNormal,
+                  child: ConstrainedBox(
+                    key: ValueKey('$label$selected'),
+                    constraints: BoxConstraints(maxWidth: width ?? 120),
                     child: Text(
                       label,
-                      textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                       maxLines: 2,
-                      key: ValueKey('$label$selected'),
+                      textAlign: TextAlign.center,
                       style: theme.textTheme.labelLarge!.copyWith(
-                          color: selected
-                              ? theme.colorScheme.onPrimary
-                              : theme.colorScheme.onSurface),
-                    )),
+                        color: selected
+                            ? theme.colorScheme.onPrimary
+                            : theme.colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                ),
                 AnimatedSwitcher(
-                    duration: MyDurations.animationNormal,
-                    child: selected
-                        ? Icon(
-                            CupertinoIcons.checkmark_alt,
-                            color: theme.colorScheme.onPrimary,
-                      size: 20*layoutProperties.textScalingFactor
-                          )
-                        : const SizedBox.shrink()),
+                  duration: MyDurations.animationNormal,
+                  child: selected
+                      ? Icon(
+                          CupertinoIcons.checkmark_alt,
+                          color: theme.colorScheme.onPrimary,
+                          size: 20,
+                        )
+                      : const SizedBox.shrink(),
+                ),
               ]),
         ),
 

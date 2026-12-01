@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:chips_choice/chips_choice.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,9 +23,11 @@ class PageGetDominantHand extends StatefulWidget {
 class _PageGetDominantHandState extends State<PageGetDominantHand> {
   late PersonalInformation pi;
   final List<HandSelection> options = <HandSelection>[];
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
+    super.initState();
     pi = widget.pi;
 
     options.addAll([
@@ -35,44 +35,46 @@ class _PageGetDominantHandState extends State<PageGetDominantHand> {
       HandSelection('hand_both'.tr(), 'assets/images/misc/hand_both.svg'),
       HandSelection('hand_right'.tr(), 'assets/images/misc/hand_right.svg'),
     ]);
+  }
 
-    super.initState();
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    ThemeData theme = Theme.of(context);
+    final ThemeData theme = Theme.of(context);
+    final mq = MediaQuery.of(context);
+    final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    final ScrollController scrollController = ScrollController();
-
-    var mq = MediaQuery.of(context);
-
-    var layoutProperties = AppData.layoutProperties(mq.size.width);
-
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title:
-              const Text('question_x_of_y').tr(namedArgs: {'x': '6', 'y': '6'}),
-        ),
-        bottomNavigationBar: BottomButton(
-          onPressed: () {
-            Navigator.of(context).push(
-              NavigationUtils.noTransitionRoute(PageShowId(pi: pi)),
-            );
-          },
-          text: 'show_id'.tr().toUpperCase(),
-          isActive: !(pi.dominantHand == null),
-          theme: theme,
-          layoutProperties: layoutProperties,
-        ),
-        body: Padding(
+    return Scaffold(
+      appBar: AppBar(
+        title:
+            const Text('question_x_of_y').tr(namedArgs: {'x': '6', 'y': '6'}),
+      ),
+      bottomNavigationBar: BottomButton(
+        onPressed: () {
+          Navigator.of(context).push(
+            NavigationUtils.noTransitionRoute(PageShowId(pi: pi)),
+          );
+        },
+        text: 'show_id'.tr().toUpperCase(),
+        isActive: pi.dominantHand != null,
+        theme: theme,
+        layoutProperties: layoutProperties,
+      ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
           padding: EdgeInsets.all(layoutProperties.edgeInsets),
           child: PageBody(
             constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
-            controller: scrollController,
+            controller: _scrollController,
             child: SingleChildScrollView(
-              controller: scrollController,
+              controller: _scrollController,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -80,12 +82,9 @@ class _PageGetDominantHandState extends State<PageGetDominantHand> {
                   Text(
                     'dominant_hand_question',
                     style: theme.textTheme.titleLarge,
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     textAlign: TextAlign.center,
                   ).tr(),
-                  SizedBox(
-                    height: layoutProperties.edgeInsets,
-                  ),
+                  SizedBox(height: layoutProperties.edgeInsets),
                   Card(
                     color: theme.colorScheme.tertiary,
                     child: Padding(
@@ -94,42 +93,45 @@ class _PageGetDominantHandState extends State<PageGetDominantHand> {
                         'dominant_hand_explanation',
                         style: theme.textTheme.labelMedium!
                             .copyWith(color: theme.colorScheme.onTertiary),
-                        textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                         textAlign: TextAlign.center,
                       ).tr(args: ['hand_both'.tr()]),
                     ),
                   ),
-                  SizedBox(
-                    height: layoutProperties.edgeInsets * 2,
-                  ),
-                  ChipsChoice<int>.single(
-                    wrapped: false,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    choiceStyle: C2ChipStyle.filled(
-                        height: 32 * layoutProperties.textScalingFactor,
-                        padding:
-                            EdgeInsets.all(layoutProperties.edgeInsets / 2)),
-                    value: pi.dominantHand?.index,
-                    onChanged: (val) => setState(() => pi.dominantHand = DominantHand.values[val]),
-                    choiceItems: C2Choice.listFrom<int, HandSelection>(
-                      source: options,
-                      value: (i, v) => i,
-                      label: (i, v) => v.label,
-                      tooltip: (i, v) => v.assetPath, // this is super hacky
-                    ),
-                    choiceBuilder: (item, i) {
-                      return CustomChip(
-                        label: item.label,
-                        width: min(mq.size.width/4.5, 120*layoutProperties.textScalingFactor),
-                        selected: item.selected,
-                        onSelect: item.select!,
-                        svgPath: item.tooltip!,
-                        layoutProperties: layoutProperties,// this is super hacky
+                  SizedBox(height: layoutProperties.edgeInsets * 2),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final chipWidth =
+                          ((constraints.maxWidth - layoutProperties.edgeInsets * 12) /
+                                  3)
+                              .clamp(80.0, 150.0);
+                      return ChipsChoice<int>.single(
+                        wrapped: true,
+                        alignment: WrapAlignment.center,
+                        runAlignment: WrapAlignment.center,
+                        wrapCrossAlignment: WrapCrossAlignment.center,
+                        value: pi.dominantHand?.index,
+                        onChanged: (val) => setState(
+                          () => pi.dominantHand = DominantHand.values[val],
+                        ),
+                        choiceItems: C2Choice.listFrom<int, HandSelection>(
+                          source: options,
+                          value: (i, v) => i,
+                          label: (i, v) => v.label,
+                          tooltip: (i, v) => v.assetPath, // this is super hacky
+                        ),
+                        choiceBuilder: (item, i) {
+                          return CustomChip(
+                            label: item.label,
+                            width: chipWidth,
+                            selected: item.selected,
+                            onSelect: item.select!,
+                            svgPath: item.tooltip!, // this is super hacky
+                            layoutProperties: layoutProperties,
+                          );
+                        },
                       );
                     },
-                  )
+                  ),
                 ],
               ),
             ),

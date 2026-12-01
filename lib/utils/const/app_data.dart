@@ -27,23 +27,9 @@ class AppData {
   static const double edgeInsetsBigDesktop = 24;
 
 
-  static const double scalingFactorPhone =  1;
-  static const double scalingFactorTablet = 1.2;
-  static const double scalingFactorDesktop = 1.5;
-  static const double scalingFactorBigDesktop = 2;
-
-
   static double maxWidth(double width) {
     if (width < bigDesktopWidthBreakpoint) return maxBodyWidth;
     return maxBodyWidthBigDesktop;
-  }
-  
-
-  static double textScalingFactor(double width) {
-    if (width < phoneBreakpoint) return scalingFactorPhone;
-    if (width < desktopBreakpoint) return scalingFactorTablet;
-    if (width < bigDesktopWidthBreakpoint) return scalingFactorDesktop;
-    return scalingFactorBigDesktop;
   }
 
 
@@ -118,7 +104,7 @@ class AppData {
   //   ),
   );
 
-  static LayoutProperties layoutProperties(double width){
-    return LayoutProperties(responsiveInsets(width), textScalingFactor(width), maxWidth(width));
+  static LayoutProperties layoutProperties(double width) {
+    return LayoutProperties(responsiveInsets(width), maxWidth(width));
   }
 }

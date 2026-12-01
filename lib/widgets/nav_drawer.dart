@@ -35,11 +35,11 @@ class NavDrawer extends StatelessWidget {
       // through the options in the drawer if there isn't enough vertical
       // space to fit everything.
       child: ListView(
-        // Important: Remove any padding from the ListView.
-        padding: EdgeInsets.zero,
+        // Keep header flush with top edge while clearing bottom system insets.
+        padding: EdgeInsets.only(bottom: mq.padding.bottom),
         children: [
           SizedBox(
-            height: 120.0,
+            height: 120.0 + mq.padding.top,
             child: DrawerHeader(
               decoration: BoxDecoration(
                 border: Border(

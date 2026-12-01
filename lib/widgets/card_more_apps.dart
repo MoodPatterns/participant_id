@@ -41,12 +41,10 @@ class AppPromotion {
 }
 
 class CardMoreApps extends StatelessWidget {
-  final double textScalingFactor;
   final double edgeInsets;
 
   const CardMoreApps({
     super.key,
-    this.textScalingFactor = 1.0,
     required this.edgeInsets,
   });
 
@@ -233,12 +231,10 @@ class CardMoreApps extends StatelessWidget {
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
             ),
-            textScaler: TextScaler.linear(textScalingFactor),
           ),
           subtitle: Text(
             app.promoKey,
             style: theme.textTheme.bodySmall,
-            textScaler: TextScaler.linear(textScalingFactor),
           ).tr(),
           trailing: trailingWidget,
           onTap: primaryTapAction,
@@ -255,7 +251,6 @@ class CardMoreApps extends StatelessWidget {
           children: [
             Text(
               'more_apps_subtitle',
-              textScaler: TextScaler.linear(textScalingFactor),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -263,7 +258,6 @@ class CardMoreApps extends StatelessWidget {
             SizedBox(height: edgeInsets),
             Text(
               'more_apps_description',
-              textScaler: TextScaler.linear(textScalingFactor),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),

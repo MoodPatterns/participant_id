@@ -19,48 +19,55 @@ class PageGetFirstWord extends StatefulWidget {
 
 class _PageGetFirstWordState extends State<PageGetFirstWord> {
   late PersonalInformation pi;
+  final ScrollController _scrollController = ScrollController();
+  late final TextEditingController _textController;
 
   @override
   void initState() {
-    pi = widget.pi;
-
     super.initState();
+    pi = widget.pi;
+    _textController = TextEditingController(text: pi.firstWord ?? '');
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    _textController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    ThemeData theme = Theme.of(context);
+    final ThemeData theme = Theme.of(context);
+    final mq = MediaQuery.of(context);
+    final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    final ScrollController scrollController = ScrollController();
-
-    var mq = MediaQuery.of(context);
-
-    var layoutProperties = AppData.layoutProperties(mq.size.width);
-
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title:
-              const Text('question_x_of_y').tr(namedArgs: {'x': '1', 'y': '6'}),
-        ),
-        bottomNavigationBar: BottomButton(
-          onPressed: () {
-            Navigator.of(context).push(
-              NavigationUtils.noTransitionRoute(PageGetMotherMaidenName(pi: pi)),
-            );
-          },
-          text: 'next'.tr().toUpperCase(),
-          isActive: !(pi.firstWord == null || pi.firstWord == ""),
-          theme: theme,
-          layoutProperties: layoutProperties,
-        ),
-        body: Padding(
+    return Scaffold(
+      appBar: AppBar(
+        title:
+            const Text('question_x_of_y').tr(namedArgs: {'x': '1', 'y': '6'}),
+      ),
+      bottomNavigationBar: BottomButton(
+        onPressed: () {
+          Navigator.of(context).push(
+            NavigationUtils.noTransitionRoute(PageGetMotherMaidenName(pi: pi)),
+          );
+        },
+        text: 'next'.tr().toUpperCase(),
+        isActive: !(pi.firstWord == null || pi.firstWord == ''),
+        theme: theme,
+        layoutProperties: layoutProperties,
+      ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
           padding: EdgeInsets.all(layoutProperties.edgeInsets),
           child: PageBody(
             constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
-            controller: scrollController,
+            controller: _scrollController,
             child: SingleChildScrollView(
-              controller: scrollController,
+              controller: _scrollController,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,12 +75,9 @@ class _PageGetFirstWordState extends State<PageGetFirstWord> {
                   Text(
                     'first_word_question',
                     style: theme.textTheme.titleLarge,
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     textAlign: TextAlign.center,
                   ).tr(),
-                  SizedBox(
-                    height: layoutProperties.edgeInsets,
-                  ),
+                  SizedBox(height: layoutProperties.edgeInsets),
                   Card(
                     color: theme.colorScheme.tertiary,
                     child: Padding(
@@ -82,42 +86,34 @@ class _PageGetFirstWordState extends State<PageGetFirstWord> {
                         'first_word_explanation',
                         style: theme.textTheme.labelMedium!
                             .copyWith(color: theme.colorScheme.onTertiary),
-                        textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                         textAlign: TextAlign.center,
                       ).tr(),
                     ),
                   ),
-                  SizedBox(
-                    height: layoutProperties.edgeInsets * 2,
+                  SizedBox(height: layoutProperties.edgeInsets * 2),
+                  TextFormField(
+                    controller: _textController,
+                    autofocus: true,
+                    decoration: InputDecoration(
+                      icon: const Icon(Icons.record_voice_over),
+                      hintText: 'first_word_hint'.tr(),
+                      labelText: 'first_word_label'.tr(),
+                    ),
+                    onChanged: (String value) {
+                      setState(() {
+                        pi.firstWord = value;
+                      });
+                    },
+                    onFieldSubmitted: (String s) {
+                      if (!(pi.firstWord == null || pi.firstWord == '')) {
+                        Navigator.of(context).push(
+                          NavigationUtils.noTransitionRoute(
+                            PageGetMotherMaidenName(pi: pi),
+                          ),
+                        );
+                      }
+                    },
                   ),
-                  MediaQuery(
-                    data: mq.copyWith(
-                      textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
-                    ),
-                    child: TextFormField(
-                      initialValue: pi.firstWord,
-                      autofocus: true,
-                      decoration: InputDecoration(
-                        icon: const Icon(Icons.record_voice_over),
-                        hintText: 'first_word_hint'.tr(),
-                        labelText: 'first_word_label'.tr(),
-                      ),
-                      onChanged: (String? value) {
-                        setState(() {
-                          pi.firstWord = value;
-                        });
-                      },
-                      onFieldSubmitted: (String? s) {
-                        if (!(pi.firstWord == null || pi.firstWord == "")) {
-                          Navigator.of(context).push(
-                            NavigationUtils.noTransitionRoute(
-                              PageGetMotherMaidenName(pi: pi),
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  )
                 ],
               ),
             ),

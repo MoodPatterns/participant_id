@@ -21,51 +21,55 @@ class PageGetOlderSiblings extends StatefulWidget {
 class _PageGetOlderSiblingsState extends State<PageGetOlderSiblings> {
   late PersonalInformation pi;
   late List<String> options;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
+    super.initState();
     pi = widget.pi;
 
-    options = [for(var i=0; i<10; i+=1) i.toString()];
+    options = [for (var i = 0; i < 10; i += 1) i.toString()];
     options.add('more'.tr());
+  }
 
-    super.initState();
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    ThemeData theme = Theme.of(context);
+    final ThemeData theme = Theme.of(context);
+    final mq = MediaQuery.of(context);
+    final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    final ScrollController scrollController = ScrollController();
-
-    var mq = MediaQuery.of(context);
-
-    var layoutProperties = AppData.layoutProperties(mq.size.width);
-
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title:
-              const Text('question_x_of_y').tr(namedArgs: {'x': '4', 'y': '6'}),
-        ),
-          bottomNavigationBar: BottomButton(
-            onPressed: () {
-              Navigator.of(context).push(
-                NavigationUtils.noTransitionRoute(PageGetLongFinger(pi: pi)),
-              );
-            },
-            text: 'next'.tr().toUpperCase(),
-            isActive: !(pi.olderSiblings == null),
-            theme: theme,
-            layoutProperties: layoutProperties,
-          ),
-        body: Padding(
+    return Scaffold(
+      appBar: AppBar(
+        title:
+            const Text('question_x_of_y').tr(namedArgs: {'x': '4', 'y': '6'}),
+      ),
+      bottomNavigationBar: BottomButton(
+        onPressed: () {
+          Navigator.of(context).push(
+            NavigationUtils.noTransitionRoute(PageGetLongFinger(pi: pi)),
+          );
+        },
+        text: 'next'.tr().toUpperCase(),
+        isActive: pi.olderSiblings != null,
+        theme: theme,
+        layoutProperties: layoutProperties,
+      ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
           padding: EdgeInsets.all(layoutProperties.edgeInsets),
           child: PageBody(
             constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
-            controller: scrollController,
+            controller: _scrollController,
             child: SingleChildScrollView(
-              controller: scrollController,
+              controller: _scrollController,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -73,45 +77,44 @@ class _PageGetOlderSiblingsState extends State<PageGetOlderSiblings> {
                   Text(
                     'older_siblings_question',
                     style: theme.textTheme.titleLarge,
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     textAlign: TextAlign.center,
                   ).tr(),
-                  SizedBox(height: layoutProperties.edgeInsets,),
+                  SizedBox(height: layoutProperties.edgeInsets),
                   Card(
                     color: theme.colorScheme.tertiary,
                     child: Padding(
                       padding: EdgeInsets.all(layoutProperties.edgeInsets),
                       child: Text(
                         'older_siblings_explanation',
-                        style: theme.textTheme.labelMedium!.copyWith(color: theme.colorScheme.onTertiary),
-                        textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
+                        style: theme.textTheme.labelMedium!
+                            .copyWith(color: theme.colorScheme.onTertiary),
                         textAlign: TextAlign.center,
                       ).tr(),
                     ),
                   ),
-                  SizedBox(height: layoutProperties.edgeInsets*2,),
-                  MediaQuery(
-                    data: mq.copyWith(
-                      textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
-                    ),
-                    child: ChipsChoice<int>.single(
-                      wrapped: true,
-                      wrapCrossAlignment: WrapCrossAlignment.center,
-                      alignment: WrapAlignment.center,
-                      runAlignment: WrapAlignment.center,
-                      spacing: layoutProperties.edgeInsets,
-                      runSpacing: layoutProperties.edgeInsets,
-                      choiceCheckmark: true,
-                      choiceStyle: C2ChipStyle.filled(height: 32*layoutProperties.textScalingFactor, padding: EdgeInsets.all(layoutProperties.edgeInsets/2)),
-                      value: pi.olderSiblings,
-                      onChanged: (val) => setState(() => pi.olderSiblings = val),
-                      choiceItems: C2Choice.listFrom<int, String>(
-                        source: options,
-                        value: (i, v) => i,
-                        label: (i, v) => v,
+                  SizedBox(height: layoutProperties.edgeInsets * 2),
+                  ChipsChoice<int>.single(
+                    wrapped: true,
+                    wrapCrossAlignment: WrapCrossAlignment.center,
+                    alignment: WrapAlignment.center,
+                    runAlignment: WrapAlignment.center,
+                    spacing: layoutProperties.edgeInsets,
+                    runSpacing: layoutProperties.edgeInsets,
+                    choiceCheckmark: true,
+                    choiceStyle: C2ChipStyle.filled(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: layoutProperties.edgeInsets,
+                        vertical: layoutProperties.edgeInsets / 2,
                       ),
                     ),
-                  )
+                    value: pi.olderSiblings,
+                    onChanged: (val) => setState(() => pi.olderSiblings = val),
+                    choiceItems: C2Choice.listFrom<int, String>(
+                      source: options,
+                      value: (i, v) => i,
+                      label: (i, v) => v,
+                    ),
+                  ),
                 ],
               ),
             ),

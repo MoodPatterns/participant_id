@@ -5,9 +5,11 @@
 *.swp
 .DS_Store
 .atom/
+.build/
 .buildlog/
 .history
 .svn/
+.swiftpm/
 migrate_working_dir/
 
 # IntelliJ related
@@ -57,4 +59,7 @@ fastlane/Preview.html
 play-service-account.json
 api_key.json
 *.p8
+
+# Store screenshot pipeline (raw + intermediate frameit output)
+/screenshots/
 

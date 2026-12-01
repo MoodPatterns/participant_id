@@ -19,48 +19,55 @@ class PageGetMotherMaidenName extends StatefulWidget {
 
 class _PageGetMotherMaidenNameState extends State<PageGetMotherMaidenName> {
   late PersonalInformation pi;
+  final ScrollController _scrollController = ScrollController();
+  late final TextEditingController _textController;
 
   @override
   void initState() {
-    pi = widget.pi;
-
     super.initState();
+    pi = widget.pi;
+    _textController = TextEditingController(text: pi.motherMaidenName ?? '');
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    _textController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    ThemeData theme = Theme.of(context);
+    final ThemeData theme = Theme.of(context);
+    final mq = MediaQuery.of(context);
+    final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    final ScrollController scrollController = ScrollController();
-
-    var mq = MediaQuery.of(context);
-
-    var layoutProperties = AppData.layoutProperties(mq.size.width);
-
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title:
-              const Text('question_x_of_y').tr(namedArgs: {'x': '2', 'y': '6'}),
-        ),
-          bottomNavigationBar: BottomButton(
-            onPressed: () {
-              Navigator.of(context).push(
-                NavigationUtils.noTransitionRoute(PageGetBirthday(pi: pi)),
-              );
-            },
-            text: 'next'.tr().toUpperCase(),
-            isActive: !(pi.motherMaidenName == null || pi.motherMaidenName == ""),
-            theme: theme,
-            layoutProperties: layoutProperties,
-          ),
-        body: Padding(
+    return Scaffold(
+      appBar: AppBar(
+        title:
+            const Text('question_x_of_y').tr(namedArgs: {'x': '2', 'y': '6'}),
+      ),
+      bottomNavigationBar: BottomButton(
+        onPressed: () {
+          Navigator.of(context).push(
+            NavigationUtils.noTransitionRoute(PageGetBirthday(pi: pi)),
+          );
+        },
+        text: 'next'.tr().toUpperCase(),
+        isActive: !(pi.motherMaidenName == null || pi.motherMaidenName == ''),
+        theme: theme,
+        layoutProperties: layoutProperties,
+      ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
           padding: EdgeInsets.all(layoutProperties.edgeInsets),
           child: PageBody(
             constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
-            controller: scrollController,
+            controller: _scrollController,
             child: SingleChildScrollView(
-              controller: scrollController,
+              controller: _scrollController,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,51 +75,46 @@ class _PageGetMotherMaidenNameState extends State<PageGetMotherMaidenName> {
                   Text(
                     'mother_maiden_name_question',
                     style: theme.textTheme.titleLarge,
-                    textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
                     textAlign: TextAlign.center,
                   ).tr(),
-                  SizedBox(height: layoutProperties.edgeInsets,),
+                  SizedBox(height: layoutProperties.edgeInsets),
                   Card(
                     color: theme.colorScheme.tertiary,
                     child: Padding(
                       padding: EdgeInsets.all(layoutProperties.edgeInsets),
                       child: Text(
                         'mother_maiden_name_explanation',
-                        style: theme.textTheme.labelMedium!.copyWith(color: theme.colorScheme.onTertiary),
-                        textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
+                        style: theme.textTheme.labelMedium!
+                            .copyWith(color: theme.colorScheme.onTertiary),
                         textAlign: TextAlign.center,
                       ).tr(),
                     ),
                   ),
-                  SizedBox(height: layoutProperties.edgeInsets*2,),
-                  MediaQuery(
-                    data: mq.copyWith(
-                      textScaler: TextScaler.linear(layoutProperties.textScalingFactor),
+                  SizedBox(height: layoutProperties.edgeInsets * 2),
+                  TextFormField(
+                    controller: _textController,
+                    autofocus: true,
+                    decoration: InputDecoration(
+                      icon: const Icon(Icons.comment),
+                      hintText: 'mother_maiden_name_hint'.tr(),
+                      labelText: 'mother_maiden_name_label'.tr(),
                     ),
-                    child: TextFormField(
-                      initialValue: pi.motherMaidenName,
-                      autofocus: true,
-                      decoration: InputDecoration(
-                        icon: const Icon(Icons.comment),
-                        hintText: 'mother_maiden_name_hint'.tr(),
-                        labelText: 'mother_maiden_name_label'.tr(),
-                      ),
-                      onChanged: (String? value) {
-                        setState(() {
-                          pi.motherMaidenName = value;
-                        });
-                      },
-                      onFieldSubmitted: (String? s) {
-                        if (!(pi.motherMaidenName == null || pi.motherMaidenName == "")) {
-                          Navigator.of(context).push(
-                            NavigationUtils.noTransitionRoute(
-                              PageGetBirthday(pi: pi),
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  )
+                    onChanged: (String value) {
+                      setState(() {
+                        pi.motherMaidenName = value;
+                      });
+                    },
+                    onFieldSubmitted: (String s) {
+                      if (!(pi.motherMaidenName == null ||
+                          pi.motherMaidenName == '')) {
+                        Navigator.of(context).push(
+                          NavigationUtils.noTransitionRoute(
+                            PageGetBirthday(pi: pi),
+                          ),
+                        );
+                      }
+                    },
+                  ),
                 ],
               ),
             ),

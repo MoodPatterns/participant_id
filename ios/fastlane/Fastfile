@@ -37,6 +37,25 @@ platform :ios do
     )
   end
 
+  desc "Upload App Store screenshots"
+  lane :upload_screenshots do |options|
+    ENV["DELIVER_NUMBER_OF_THREADS"] = "1"
+    deliver_args = {
+      app_identifier: "info.moodpatterns.participantId",
+      api_key: @api_key,
+      app_version: (options && options[:app_version]) || "1.2.0",
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_screenshots: false,
+      overwrite_screenshots: true,
+      precheck_include_in_app_purchases: false,
+      ignore_language_directory_validation: true,
+      force: true
+    }
+    deliver_args[:screenshots_path] = options[:screenshots_path] if options && options[:screenshots_path]
+    deliver(deliver_args)
+  end
+
   desc "Build and upload build to TestFlight"
   lane :beta do
     get_provisioning_profile(
