@@ -1,6 +1,6 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A Hive data type adapter for enum ThemeMode.
 class ThemeModeAdapter extends TypeAdapter<ThemeMode> {

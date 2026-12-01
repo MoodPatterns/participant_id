@@ -2,13 +2,13 @@ import 'dart:math';
 
 import 'package:date_picker_plus/date_picker_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart' hide Trans;
+import 'package:material_ui/material_ui.dart';
 import 'package:participant_id/pages/page_get_older_siblings.dart';
 import 'package:participant_id/utils/models/personal_information.dart';
 import 'package:participant_id/widgets/bottom_button.dart';
 
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/navigation_utils.dart';
 import '../widgets/page_body.dart';
 
 class PageGetBirthday extends StatefulWidget {
@@ -47,8 +47,10 @@ class _PageGetBirthdayState extends State<PageGetBirthday> {
               const Text('question_x_of_y').tr(namedArgs: {'x': '3', 'y': '6'}),
         ),
           bottomNavigationBar: BottomButton(
-            onPressed:() {
-              Get.to(() => PageGetOlderSiblings(pi: pi), transition: Transition.noTransition);
+            onPressed: () {
+              Navigator.of(context).push(
+                NavigationUtils.noTransitionRoute(PageGetOlderSiblings(pi: pi)),
+              );
             },
             text: 'next'.tr().toUpperCase(),
             isActive: !(pi.birthDay == null),

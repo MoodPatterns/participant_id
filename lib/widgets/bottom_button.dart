@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:participant_id/utils/const/durations.dart';
 import 'package:participant_id/utils/models/layout_properties.dart';
 

@@ -3,9 +3,8 @@ import 'dart:math';
 import 'package:assorted_layout_widgets/assorted_layout_widgets.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_remix/flutter_remix.dart';
-import 'package:get/get.dart' hide Trans;
+import 'package:material_ui/material_ui.dart';
 import 'package:participant_id/pages/page_get_first_word.dart';
 import 'package:participant_id/utils/const/app_data.dart';
 import 'package:participant_id/utils/models/personal_information.dart';
@@ -68,7 +67,11 @@ class _PageStartState extends State<PageStart> {
           ),
           bottomNavigationBar: BottomButton(
             onPressed: () {
-              Get.to(() => PageGetFirstWord(pi: PersonalInformation()));
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => PageGetFirstWord(pi: PersonalInformation()),
+                ),
+              );
             },
             text: 'create_participant_id'.tr().toUpperCase(),
             isActive: true,
@@ -88,8 +91,12 @@ class _PageStartState extends State<PageStart> {
                   children: [
                     TextButton(
                         onPressed: () {
-                          Get.to(
-                              () => PageGetFirstWord(pi: PersonalInformation()));
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  PageGetFirstWord(pi: PersonalInformation()),
+                            ),
+                          );
                         },
                         child: Text(
                           'create_participant_id',

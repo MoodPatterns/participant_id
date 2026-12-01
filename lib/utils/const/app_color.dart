@@ -1,5 +1,5 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../controllers/theme_controller.dart';
 
@@ -144,7 +144,7 @@ class AppColor {
   // index  is last item in list, otherwise it returns FlexSchemeData at index,
   // well almost, we include also the logic for computed dark mode colors, in
   // next helper.
-  static FlexSchemeData scheme(final ThemeController controller) =>
+  static FlexSchemeData scheme(ThemeController controller) =>
       schemeAtIndex(controller.schemeIndex, controller);
 
   // For example 5.
@@ -156,7 +156,7 @@ class AppColor {
   // dark mode scheme. This simplifies our logic in the MaterialApp
   // of example 5 and we get right dark colors in ThemeSelector and Popup too.
   static FlexSchemeData schemeAtIndex(
-      final int index, final ThemeController controller) {
+      int index, ThemeController controller) {
     if (index == schemesCustom.length - 1) {
       return controller.customScheme.copyWith(
           dark: controller.useToDarkMethod

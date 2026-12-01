@@ -3,10 +3,9 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart' hide Trans;
 import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:participant_id/pages/page_start.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -16,6 +15,7 @@ import '../pages/page_about.dart';
 import '../pages/page_more_apps.dart';
 import '../pages/page_theme.dart';
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/navigation_utils.dart';
 import '../utils/helper_functions/string_utils.dart';
 
 class NavDrawer extends StatelessWidget {
@@ -65,10 +65,14 @@ class NavDrawer extends StatelessWidget {
               selected: selected == NavDrawerEnum.home,
               selectedTileColor: theme.focusColor,
               onTap: () {
-                selected == NavDrawerEnum.home
-                    ? Get.back()
-                    : Get.offAll(const PageStart(), transition: Transition.fadeIn);
-                Get.back();
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                if (selected != NavDrawerEnum.home) {
+                  navigator.pushAndRemoveUntil(
+                    NavigationUtils.fadeRoute(const PageStart()),
+                    (route) => false,
+                  );
+                }
               },
             ),
           ),
@@ -85,10 +89,11 @@ class NavDrawer extends StatelessWidget {
               selected: selected == NavDrawerEnum.theme,
               selectedTileColor: theme.focusColor,
               onTap: () {
-                selected == NavDrawerEnum.theme
-                    ? Get.back()
-                    : Get.to(() => const PageTheme(),
-                        transition: Transition.fadeIn);
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                if (selected != NavDrawerEnum.theme) {
+                  navigator.push(NavigationUtils.fadeRoute(const PageTheme()));
+                }
               },
             ),
           ),
@@ -105,10 +110,11 @@ class NavDrawer extends StatelessWidget {
               selected: selected == NavDrawerEnum.moreApps,
               selectedTileColor: theme.focusColor,
               onTap: () {
-                selected == NavDrawerEnum.moreApps
-                    ? Get.back()
-                    : Get.to(() => const PageMoreApps(),
-                        transition: Transition.fadeIn);
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                if (selected != NavDrawerEnum.moreApps) {
+                  navigator.push(NavigationUtils.fadeRoute(const PageMoreApps()));
+                }
               },
             ),
           ),
@@ -125,10 +131,11 @@ class NavDrawer extends StatelessWidget {
               selected: selected == NavDrawerEnum.about,
               selectedTileColor: theme.focusColor,
               onTap: () {
-                selected == NavDrawerEnum.about
-                    ? Get.back()
-                    : Get.to(() => const PageAbout(),
-                        transition: Transition.fadeIn);
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                if (selected != NavDrawerEnum.about) {
+                  navigator.push(NavigationUtils.fadeRoute(const PageAbout()));
+                }
               },
             ),
           ),

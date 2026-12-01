@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart' hide Trans;
+import 'package:material_ui/material_ui.dart';
 import 'package:participant_id/pages/page_get_birthday.dart';
 import 'package:participant_id/utils/models/personal_information.dart';
 import 'package:participant_id/widgets/bottom_button.dart';
 
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/navigation_utils.dart';
 import '../widgets/page_body.dart';
 
 class PageGetMotherMaidenName extends StatefulWidget {
@@ -44,7 +44,11 @@ class _PageGetMotherMaidenNameState extends State<PageGetMotherMaidenName> {
               const Text('question_x_of_y').tr(namedArgs: {'x': '2', 'y': '6'}),
         ),
           bottomNavigationBar: BottomButton(
-            onPressed:() {Get.to(() => PageGetBirthday(pi: pi), transition: Transition.noTransition);},
+            onPressed: () {
+              Navigator.of(context).push(
+                NavigationUtils.noTransitionRoute(PageGetBirthday(pi: pi)),
+              );
+            },
             text: 'next'.tr().toUpperCase(),
             isActive: !(pi.motherMaidenName == null || pi.motherMaidenName == ""),
             theme: theme,
@@ -100,8 +104,11 @@ class _PageGetMotherMaidenNameState extends State<PageGetMotherMaidenName> {
                       },
                       onFieldSubmitted: (String? s) {
                         if (!(pi.motherMaidenName == null || pi.motherMaidenName == "")) {
-                          Get.to(() => PageGetBirthday(pi: pi),
-                              transition: Transition.noTransition);
+                          Navigator.of(context).push(
+                            NavigationUtils.noTransitionRoute(
+                              PageGetBirthday(pi: pi),
+                            ),
+                          );
                         }
                       },
                     ),

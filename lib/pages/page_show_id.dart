@@ -2,13 +2,13 @@ import 'dart:math';
 
 import 'package:assorted_layout_widgets/assorted_layout_widgets.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart' hide Trans;
+import 'package:material_ui/material_ui.dart';
 import 'package:participant_id/pages/page_start.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/navigation_utils.dart';
 import '../utils/models/participant_id.dart';
 import '../utils/models/personal_information.dart';
 import '../widgets/bottom_button.dart';
@@ -180,7 +180,10 @@ class _PageShowIdState extends State<PageShowId> {
 
   void _exit() {
     isFinished = true;
-    Get.offAll(const PageStart(), transition: Transition.fadeIn);
+    Navigator.of(context).pushAndRemoveUntil(
+      NavigationUtils.fadeRoute(const PageStart()),
+      (route) => false,
+    );
   }
 
   void _getId() async {
@@ -194,12 +197,33 @@ class _PageShowIdState extends State<PageShowId> {
   void _copyId() async {
     await Clipboard.setData(ClipboardData(text: id!.id));
     if (!mounted) return;
-    Get.snackbar('', 'copied_to_clipboard'.tr(), icon: const Icon(Icons.copy));
+    _showCopiedSnackBar();
   }
 
   void _copyMnemonic() async {
     await Clipboard.setData(ClipboardData(text: id!.mnemonic));
     if (!mounted) return;
-    Get.snackbar('', 'copied_to_clipboard'.tr(), icon: const Icon(Icons.copy));
+    _showCopiedSnackBar();
+  }
+
+  void _showCopiedSnackBar() {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              Builder(
+                builder: (context) => Icon(
+                  Icons.copy,
+                  color: DefaultTextStyle.of(context).style.color,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(child: Text('copied_to_clipboard'.tr())),
+            ],
+          ),
+        ),
+      );
   }
 }

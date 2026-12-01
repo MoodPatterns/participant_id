@@ -1,9 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:participant_id/pages/page_start.dart';
 import 'package:participant_id/utils/const/app_color.dart';
@@ -59,11 +58,21 @@ class MyApp extends StatelessWidget {
     return AnimatedBuilder(
       animation: themeController,
       builder: (BuildContext context, Widget? child) {
-        return GetMaterialApp(
+        return MaterialApp(
           debugShowCheckedModeBanner: false,
-          localizationsDelegates: context.localizationDelegates,
+          localizationsDelegates: [
+            ...context.localizationDelegates,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
           supportedLocales: context.supportedLocales,
           locale: context.locale,
+          builder: (BuildContext context, Widget? child) {
+            // Needed until third-party UI dependencies migrate to material_ui.
+            // ignore: deprecated_member_use
+            return MaterialUiCompatibilityBridge(
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           theme: FlexThemeData.light(
             useMaterial3: useMaterial3,
             // We moved the definition of the list of color schemes to use into

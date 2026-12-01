@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.2.0+12
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -33,29 +33,30 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  assorted_layout_widgets: ^12.13.2
+  assorted_layout_widgets: ^13.3.3
   auto_size_text: ^3.0.0
   bip39: ^1.0.6
   chips_choice: ^3.0.0
-  crypto: ^3.0.7
-  cupertino_icons: ^1.0.8
+  crypto: ^3.0.8
+  cupertino_icons: ^2.0.0
+  cupertino_ui: ^1.0.0
   date_picker_plus: ^8.0.0
-  device_info_plus: ^13.2.0
+  device_info_plus: ^13.3.0
   diacritic: ^0.1.6
   easy_localization: ^3.0.8
-  flex_color_scheme: 8.4.0
+  flex_color_scheme: ^9.0.0
   flip_card: ^0.7.0
   flutter_remix: ^0.0.3
   flutter_native_splash: ^2.4.4
-  flutter_svg: ^2.1.0
-  get: ^4.7.3
-  get_it: ^9.2.1
+  flutter_svg: ^2.5.1
+  get_it: ^9.3.0
   #google_fonts: ^5.1.0
   hive: ^2.2.3
-  package_info_plus: ^10.2.1
+  material_ui: ^1.0.0
+  package_info_plus: ^10.2.2
   path_provider: ^2.1.5
   qr_flutter: ^4.1.0
-  url_launcher: ^6.3.1
+  url_launcher: ^6.3.3
   yaml: ^3.1.4
 
 

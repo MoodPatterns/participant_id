@@ -1,6 +1,6 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../services/theme_service.dart';
 
@@ -676,7 +676,7 @@ class ThemeController with ChangeNotifier {
   List<Color> _recentColors = <Color>[];
   List<Color> get recentColors => _recentColors;
   // ignore: use_setters_to_change_properties
-  void setRecentColors(final List<Color> colors) {
+  void setRecentColors(List<Color> colors) {
     _recentColors = colors;
   }
 }

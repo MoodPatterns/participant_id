@@ -1,12 +1,12 @@
 import 'package:chips_choice/chips_choice.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart' hide Trans;
+import 'package:material_ui/material_ui.dart';
 import 'package:participant_id/pages/page_get_long_finger.dart';
 import 'package:participant_id/utils/models/personal_information.dart';
 import 'package:participant_id/widgets/bottom_button.dart';
 
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/navigation_utils.dart';
 import '../widgets/page_body.dart';
 
 class PageGetOlderSiblings extends StatefulWidget {
@@ -49,9 +49,11 @@ class _PageGetOlderSiblingsState extends State<PageGetOlderSiblings> {
               const Text('question_x_of_y').tr(namedArgs: {'x': '4', 'y': '6'}),
         ),
           bottomNavigationBar: BottomButton(
-            onPressed:() {
-              Get.to(() => PageGetLongFinger(pi: pi), transition: Transition.noTransition);
-              },
+            onPressed: () {
+              Navigator.of(context).push(
+                NavigationUtils.noTransitionRoute(PageGetLongFinger(pi: pi)),
+              );
+            },
             text: 'next'.tr().toUpperCase(),
             isActive: !(pi.olderSiblings == null),
             theme: theme,

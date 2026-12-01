@@ -1,7 +1,6 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 //import 'package:google_fonts/google_fonts.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:participant_id/utils/models/layout_properties.dart';
 
 
@@ -73,7 +72,8 @@ class AppData {
   // need to update in one place, where it belongs and no need to put it as
   // a const somewhere and no need to pass it around via a title prop either.
   static String title(BuildContext context) =>
-      (context as Element).findAncestorWidgetOfExactType<GetMaterialApp>()!.title;
+      (context as Element).findAncestorWidgetOfExactType<MaterialApp>()?.title ??
+      '';
 
   // Get the main font that is used in some of the examples.
   // Feel free to try different fonts.

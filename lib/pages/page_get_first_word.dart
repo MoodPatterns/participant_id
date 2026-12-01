@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart' hide Trans;
+import 'package:material_ui/material_ui.dart';
 import 'package:participant_id/pages/page_get_mother_maiden_name.dart';
 import 'package:participant_id/utils/models/personal_information.dart';
 import 'package:participant_id/widgets/bottom_button.dart';
 
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/navigation_utils.dart';
 import '../widgets/page_body.dart';
 
 class PageGetFirstWord extends StatefulWidget {
@@ -45,8 +45,9 @@ class _PageGetFirstWordState extends State<PageGetFirstWord> {
         ),
         bottomNavigationBar: BottomButton(
           onPressed: () {
-            Get.to(() => PageGetMotherMaidenName(pi: pi),
-                transition: Transition.noTransition);
+            Navigator.of(context).push(
+              NavigationUtils.noTransitionRoute(PageGetMotherMaidenName(pi: pi)),
+            );
           },
           text: 'next'.tr().toUpperCase(),
           isActive: !(pi.firstWord == null || pi.firstWord == ""),
@@ -108,8 +109,11 @@ class _PageGetFirstWordState extends State<PageGetFirstWord> {
                       },
                       onFieldSubmitted: (String? s) {
                         if (!(pi.firstWord == null || pi.firstWord == "")) {
-                          Get.to(() => PageGetMotherMaidenName(pi: pi),
-                              transition: Transition.noTransition);
+                          Navigator.of(context).push(
+                            NavigationUtils.noTransitionRoute(
+                              PageGetMotherMaidenName(pi: pi),
+                            ),
+                          );
                         }
                       },
                     ),

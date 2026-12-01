@@ -2,14 +2,14 @@ import 'dart:math';
 
 import 'package:chips_choice/chips_choice.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart' hide Trans;
+import 'package:material_ui/material_ui.dart';
 import 'package:participant_id/enums/dominant_hand.dart';
 import 'package:participant_id/pages/page_show_id.dart';
 import 'package:participant_id/utils/models/personal_information.dart';
 import 'package:participant_id/widgets/bottom_button.dart';
 
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/navigation_utils.dart';
 import '../widgets/custom_chip.dart';
 import '../widgets/page_body.dart';
 
@@ -57,7 +57,9 @@ class _PageGetDominantHandState extends State<PageGetDominantHand> {
         ),
         bottomNavigationBar: BottomButton(
           onPressed: () {
-            Get.to(() => PageShowId(pi: pi), transition: Transition.noTransition);
+            Navigator.of(context).push(
+              NavigationUtils.noTransitionRoute(PageShowId(pi: pi)),
+            );
           },
           text: 'show_id'.tr().toUpperCase(),
           isActive: !(pi.dominantHand == null),

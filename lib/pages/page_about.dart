@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart' hide Trans;
 import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../enums/nav_drawer_enum.dart';
 import '../utils/const/app_data.dart';
+import '../utils/helper_functions/navigation_utils.dart';
 import '../widgets/nav_drawer.dart';
 import '../widgets/page_body.dart';
 
@@ -151,13 +151,15 @@ class PageAbout extends StatelessWidget {
                   SizedBox(height: layoutProperties.edgeInsets * 3),
                   MaterialButton(
                       onPressed: () {
-                        Get.to(
-                            () => LicensePage(
-                                  applicationName: 'app_name'.tr(),
-                                  applicationVersion:
-                                      GetIt.I<PackageInfo>().version,
-                                ),
-                            transition: Transition.fadeIn);
+                        Navigator.of(context).push(
+                          NavigationUtils.fadeRoute(
+                            LicensePage(
+                              applicationName: 'app_name'.tr(),
+                              applicationVersion:
+                                  GetIt.I<PackageInfo>().version,
+                            ),
+                          ),
+                        );
                       },
                       child: Text(
                         'library_licenses',
