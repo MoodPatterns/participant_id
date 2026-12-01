@@ -83,6 +83,14 @@ class CardMoreApps extends StatelessWidget {
       androidPackageId: 'info.moodpatterns.ekde',
       iosAppId: '1636477439',
     ),
+    AppPromotion(
+      name: 'Pari',
+      promoKey: 'pari_promo',
+      iconPath: 'assets/images/apps/pari.png',
+      fallbackIcon: Icons.balance,
+      androidPackageId: 'info.moodpatterns.pari',
+      iosAppId: '6837479006',
+    ),
   ];
 
   Future<void> _launchStore(String url) async {
