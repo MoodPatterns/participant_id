@@ -39,6 +39,14 @@ Download App Store metadata and listing info
 
 Upload all App Store metadata
 
+### ios upload_screenshots
+
+```sh
+[bundle exec] fastlane ios upload_screenshots
+```
+
+Upload App Store screenshots
+
 ### ios beta
 
 ```sh

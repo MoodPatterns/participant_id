@@ -73,7 +73,7 @@ platform :ios do
           "info.moodpatterns.participantId" => profile_name
         }
       },
-      xcargs: "-allowProvisioningUpdates CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=\"Apple Distribution\" TREE_SHAKE_ICONS=false PROVISIONING_PROFILE_SPECIFIER=\"#{profile_name}\" CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES"
+      xcargs: "-allowProvisioningUpdates CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES"
     )
     upload_to_testflight(
       api_key: @api_key
@@ -97,7 +97,7 @@ platform :ios do
           "info.moodpatterns.participantId" => profile_name
         }
       },
-      xcargs: "-allowProvisioningUpdates CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=\"Apple Distribution\" TREE_SHAKE_ICONS=false PROVISIONING_PROFILE_SPECIFIER=\"#{profile_name}\" CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES"
+      xcargs: "DEVELOPMENT_TEAM=\"WDBJ57Z953\" -allowProvisioningUpdates CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=\"Apple Distribution\" TREE_SHAKE_ICONS=false PROVISIONING_PROFILE_SPECIFIER=\"#{profile_name}\" CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES"
     )
     upload_to_app_store(
       api_key: @api_key,
