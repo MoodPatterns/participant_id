@@ -1,3 +1,1 @@
-- Nueva sección "Más herramientas" para descubrir otras aplicaciones centradas en la privacidad.
-- Compatibilidad completa con el idioma español.
-- Actualización de metadatos de la tienda y traducciones.
+Minor improvements and bug fixes.

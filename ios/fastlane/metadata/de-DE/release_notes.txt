@@ -1,3 +1,1 @@
-- Neuer Bereich "Weitere Tools für Datennerds" zum Entdecken anderer datenschutzfreundlicher Apps.
-- Vollständige spanische Sprachunterstützung hinzugefügt.
-- Aktualisierte Store-Einträge und Übersetzungen.
+Minor improvements and bug fixes.

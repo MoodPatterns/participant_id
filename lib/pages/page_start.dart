@@ -11,8 +11,8 @@ import 'package:participant_id/widgets/page_body.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../enums/nav_drawer_enum.dart';
+import '../widgets/adaptive_scaffold.dart';
 import '../widgets/bottom_button.dart';
-import '../widgets/nav_drawer.dart';
 
 class PageStart extends StatefulWidget {
   const PageStart({super.key});
@@ -36,20 +36,9 @@ class _PageStartState extends State<PageStart> {
     final mq = MediaQuery.of(context);
     final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: Builder(
-          builder: (context) => // Ensure Scaffold is in context
-              IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
-        ),
-        title: const Text('app_name').tr(),
-      ),
-      drawer: const NavDrawer(
-        selected: NavDrawerEnum.home,
-      ),
+    return AdaptiveScaffold(
+      selected: NavDrawerEnum.home,
+      title: const Text('app_name').tr(),
       bottomNavigationBar: BottomButton(
         onPressed: () {
           Navigator.of(context).push(
@@ -63,13 +52,10 @@ class _PageStartState extends State<PageStart> {
         theme: theme,
         layoutProperties: layoutProperties,
       ),
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: layoutProperties.edgeInsets,
-          ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: layoutProperties.edgeInsets,
+        ),
           child: PageBody(
             constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
             controller: _scrollController,
@@ -243,7 +229,6 @@ class _PageStartState extends State<PageStart> {
             ),
           ),
         ),
-      ),
     );
   }
 

@@ -98,87 +98,190 @@ class CardMoreApps extends StatelessWidget {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final platform = defaultTargetPlatform;
-    final isIOS = platform == TargetPlatform.iOS;
-    final isAndroid = platform == TargetPlatform.android;
+  ({Widget? trailing, VoidCallback? primaryTap}) _buildStoreAction(
+    AppPromotion app,
+    ThemeData theme, {
+    required bool isIOS,
+    required bool isAndroid,
+  }) {
+    if (isIOS) {
+      final url = app.iosUrl;
+      if (url != null) {
+        final action = () => _launchStore(url);
+        return (
+          primaryTap: action,
+          trailing: IconButton(
+            icon: Icon(
+              Icons.open_in_new,
+              color: theme.colorScheme.primary,
+            ),
+            onPressed: action,
+            tooltip: 'open_in_store'.tr(),
+          ),
+        );
+      }
+      return (trailing: null, primaryTap: null);
+    }
 
-    final visibleApps =
-        _apps.where((app) => !(isIOS && app.isAndroidOnly)).toList();
+    if (isAndroid) {
+      final url = app.androidUrl;
+      if (url != null) {
+        final action = () => _launchStore(url);
+        return (
+          primaryTap: action,
+          trailing: IconButton(
+            icon: Icon(
+              Icons.open_in_new,
+              color: theme.colorScheme.primary,
+            ),
+            onPressed: action,
+            tooltip: 'open_in_store'.tr(),
+          ),
+        );
+      }
+      return (trailing: null, primaryTap: null);
+    }
 
-    if (visibleApps.isEmpty) return const SizedBox.shrink();
+    // Web / Desktop platform: show both store links if available.
+    VoidCallback? primaryTap;
+    final List<Widget> buttons = [];
+    if (app.androidUrl != null) {
+      buttons.add(
+        IconButton(
+          icon: Icon(
+            Icons.android,
+            color: theme.colorScheme.primary,
+          ),
+          onPressed: () => _launchStore(app.androidUrl!),
+          tooltip: 'Google Play',
+        ),
+      );
+      primaryTap ??= () => _launchStore(app.androidUrl!);
+    }
+    if (app.iosUrl != null) {
+      buttons.add(
+        IconButton(
+          icon: Icon(
+            Icons.apple,
+            color: theme.colorScheme.primary,
+          ),
+          onPressed: () => _launchStore(app.iosUrl!),
+          tooltip: 'App Store',
+        ),
+      );
+      primaryTap ??= () => _launchStore(app.iosUrl!);
+    }
+    return (
+      primaryTap: primaryTap,
+      trailing: buttons.isNotEmpty
+          ? Row(mainAxisSize: MainAxisSize.min, children: buttons)
+          : null,
+    );
+  }
 
+  Widget _buildAppIcon(AppPromotion app, ThemeData theme, {double size = 44}) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8.0),
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: app.iconPath != null
+            ? Image.asset(
+                app.iconPath!,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    color: theme.colorScheme.primaryContainer,
+                    child: Icon(
+                      app.fallbackIcon,
+                      color: theme.colorScheme.onPrimaryContainer,
+                      size: size * 0.6,
+                    ),
+                  );
+                },
+              )
+            : Container(
+                color: theme.colorScheme.primaryContainer,
+                child: Icon(
+                  app.fallbackIcon,
+                  color: theme.colorScheme.onPrimaryContainer,
+                  size: size * 0.6,
+                ),
+              ),
+      ),
+    );
+  }
+
+  Widget _buildGridCard(
+    AppPromotion app,
+    ThemeData theme, {
+    required bool isIOS,
+    required bool isAndroid,
+  }) {
+    final action = _buildStoreAction(
+      app,
+      theme,
+      isIOS: isIOS,
+      isAndroid: isAndroid,
+    );
+
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: action.primaryTap,
+        child: Padding(
+          padding: EdgeInsets.all(edgeInsets * 1.25),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  _buildAppIcon(app, theme, size: 48),
+                  SizedBox(width: edgeInsets),
+                  Expanded(
+                    child: Text(
+                      app.name,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  if (action.trailing != null) action.trailing!,
+                ],
+              ),
+              SizedBox(height: edgeInsets),
+              Text(
+                app.promoKey,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ).tr(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCompactCard(
+    List<AppPromotion> visibleApps,
+    ThemeData theme, {
+    required bool isIOS,
+    required bool isAndroid,
+  }) {
     final List<Widget> children = [];
     for (int i = 0; i < visibleApps.length; i++) {
       final app = visibleApps[i];
-
-      Widget? trailingWidget;
-      VoidCallback? primaryTapAction;
-
-      if (isIOS) {
-        final url = app.iosUrl;
-        if (url != null) {
-          primaryTapAction = () => _launchStore(url);
-          trailingWidget = IconButton(
-            icon: Icon(
-              Icons.open_in_new,
-              color: theme.colorScheme.primary,
-            ),
-            onPressed: primaryTapAction,
-            tooltip: 'open_in_store'.tr(),
-          );
-        }
-      } else if (isAndroid) {
-        final url = app.androidUrl;
-        if (url != null) {
-          primaryTapAction = () => _launchStore(url);
-          trailingWidget = IconButton(
-            icon: Icon(
-              Icons.open_in_new,
-              color: theme.colorScheme.primary,
-            ),
-            onPressed: primaryTapAction,
-            tooltip: 'open_in_store'.tr(),
-          );
-        }
-      } else {
-        // Web / Desktop platform: show both store links if available
-        final List<Widget> buttons = [];
-        if (app.androidUrl != null) {
-          buttons.add(
-            IconButton(
-              icon: Icon(
-                Icons.android,
-                color: theme.colorScheme.primary,
-              ),
-              onPressed: () => _launchStore(app.androidUrl!),
-              tooltip: 'Google Play',
-            ),
-          );
-          primaryTapAction ??= () => _launchStore(app.androidUrl!);
-        }
-        if (app.iosUrl != null) {
-          buttons.add(
-            IconButton(
-              icon: Icon(
-                Icons.apple,
-                color: theme.colorScheme.primary,
-              ),
-              onPressed: () => _launchStore(app.iosUrl!),
-              tooltip: 'App Store',
-            ),
-          );
-          primaryTapAction ??= () => _launchStore(app.iosUrl!);
-        }
-        if (buttons.isNotEmpty) {
-          trailingWidget = Row(
-            mainAxisSize: MainAxisSize.min,
-            children: buttons,
-          );
-        }
-      }
+      final action = _buildStoreAction(
+        app,
+        theme,
+        isIOS: isIOS,
+        isAndroid: isAndroid,
+      );
 
       if (i > 0) {
         children.add(
@@ -194,38 +297,7 @@ class CardMoreApps extends StatelessWidget {
           isThreeLine: true,
           titleAlignment: ListTileTitleAlignment.top,
           contentPadding: EdgeInsets.zero,
-          leading: ClipRRect(
-            borderRadius: BorderRadius.circular(8.0),
-            child: SizedBox(
-              width: 44,
-              height: 44,
-              child: app.iconPath != null
-                  ? Image.asset(
-                      app.iconPath!,
-                      width: 44,
-                      height: 44,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          color: theme.colorScheme.primaryContainer,
-                          child: Icon(
-                            app.fallbackIcon,
-                            color: theme.colorScheme.onPrimaryContainer,
-                            size: 26,
-                          ),
-                        );
-                      },
-                    )
-                  : Container(
-                      color: theme.colorScheme.primaryContainer,
-                      child: Icon(
-                        app.fallbackIcon,
-                        color: theme.colorScheme.onPrimaryContainer,
-                        size: 26,
-                      ),
-                    ),
-            ),
-          ),
+          leading: _buildAppIcon(app, theme),
           title: Text(
             app.name,
             style: theme.textTheme.titleMedium?.copyWith(
@@ -236,8 +308,8 @@ class CardMoreApps extends StatelessWidget {
             app.promoKey,
             style: theme.textTheme.bodySmall,
           ).tr(),
-          trailing: trailingWidget,
-          onTap: primaryTapAction,
+          trailing: action.trailing,
+          onTap: action.primaryTap,
         ),
       );
     }
@@ -270,6 +342,116 @@ class CardMoreApps extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildTwoColumnGrid(
+    List<AppPromotion> visibleApps,
+    ThemeData theme, {
+    required bool isIOS,
+    required bool isAndroid,
+  }) {
+    final List<Widget> rows = [];
+    for (int i = 0; i < visibleApps.length; i += 2) {
+      if (i > 0) {
+        rows.add(SizedBox(height: edgeInsets));
+      }
+      final first = visibleApps[i];
+      final second = i + 1 < visibleApps.length ? visibleApps[i + 1] : null;
+      rows.add(
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _buildGridCard(
+                  first,
+                  theme,
+                  isIOS: isIOS,
+                  isAndroid: isAndroid,
+                ),
+              ),
+              SizedBox(width: edgeInsets),
+              Expanded(
+                child: second != null
+                    ? _buildGridCard(
+                        second,
+                        theme,
+                        isIOS: isIOS,
+                        isAndroid: isAndroid,
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: edgeInsets * 0.5),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'more_apps_subtitle',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ).tr(),
+              SizedBox(height: edgeInsets * 0.75),
+              Text(
+                'more_apps_description',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ).tr(),
+            ],
+          ),
+        ),
+        SizedBox(height: edgeInsets * 1.5),
+        ...rows,
+      ],
+    );
+  }
+
+  /// Content-width threshold (after subtracting any [NavigationRail] width)
+  /// above which the two-column app grid is used.
+  static const double _twoColumnBreakpoint = 520;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final platform = defaultTargetPlatform;
+    final isIOS = platform == TargetPlatform.iOS;
+    final isAndroid = platform == TargetPlatform.android;
+
+    final visibleApps =
+        _apps.where((app) => !(isIOS && app.isAndroidOnly)).toList();
+
+    if (visibleApps.isEmpty) return const SizedBox.shrink();
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= _twoColumnBreakpoint) {
+          return _buildTwoColumnGrid(
+            visibleApps,
+            theme,
+            isIOS: isIOS,
+            isAndroid: isAndroid,
+          );
+        }
+        return _buildCompactCard(
+          visibleApps,
+          theme,
+          isIOS: isIOS,
+          isAndroid: isAndroid,
+        );
+      },
     );
   }
 }

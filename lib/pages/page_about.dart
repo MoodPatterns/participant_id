@@ -8,7 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../enums/nav_drawer_enum.dart';
 import '../utils/const/app_data.dart';
 import '../utils/helper_functions/navigation_utils.dart';
-import '../widgets/nav_drawer.dart';
+import '../widgets/adaptive_scaffold.dart';
 import '../widgets/page_body.dart';
 
 class PageAbout extends StatefulWidget {
@@ -33,29 +33,16 @@ class _PageAboutState extends State<PageAbout> {
     final mq = MediaQuery.of(context);
     final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: Builder(
-          builder: (context) => // Ensure Scaffold is in context
-              IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
-        ),
-        title: const Text('app_name').tr(),
-      ),
-      drawer: const NavDrawer(
-        selected: NavDrawerEnum.about,
-      ),
-      body: SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.all(layoutProperties.edgeInsets),
-          child: PageBody(
-            constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
+    return AdaptiveScaffold(
+      selected: NavDrawerEnum.about,
+      title: const Text('app_name').tr(),
+      body: Padding(
+        padding: EdgeInsets.all(layoutProperties.edgeInsets),
+        child: PageBody(
+          constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
+          controller: _scrollController,
+          child: SingleChildScrollView(
             controller: _scrollController,
-            child: SingleChildScrollView(
-              controller: _scrollController,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -176,7 +163,6 @@ class _PageAboutState extends State<PageAbout> {
             ),
           ),
         ),
-      ),
     );
   }
 }

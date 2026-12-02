@@ -1,3 +1,1 @@
-- Added "More Tools for Data Nerds" page to discover other privacy-first health apps.
-- Added full Spanish language support.
-- Updated store metadata and app localizations.
+Minor improvements and bug fixes.

@@ -9,6 +9,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../utils/const/app_data.dart';
 import '../utils/helper_functions/navigation_utils.dart';
+import '../utils/models/layout_properties.dart';
 import '../utils/models/participant_id.dart';
 import '../utils/models/personal_information.dart';
 import '../widgets/bottom_button.dart';
@@ -87,6 +88,40 @@ class _PageShowIdState extends State<PageShowId> {
                       )
                     : LayoutBuilder(
                         builder: (context, constraints) {
+                          final isWide =
+                              constraints.maxWidth >= AppData.phoneBreakpoint;
+
+                          if (isWide) {
+                            final gap = layoutProperties.edgeInsets * 2;
+                            final columnWidth =
+                                (constraints.maxWidth - gap) / 2;
+                            final qrSize = [
+                              columnWidth * 0.85,
+                              mq.size.height * 0.5,
+                              280.0,
+                            ].reduce(min).clamp(140.0, 280.0);
+
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: _buildIdentifiersSection(
+                                    theme,
+                                    layoutProperties,
+                                  ),
+                                ),
+                                SizedBox(width: gap),
+                                Expanded(
+                                  child: _buildQrSection(
+                                    theme,
+                                    layoutProperties,
+                                    qrSize,
+                                  ),
+                                ),
+                              ],
+                            );
+                          }
+
                           final qrSize = [
                             constraints.maxWidth * 0.6,
                             mq.size.height * 0.4,
@@ -97,76 +132,9 @@ class _PageShowIdState extends State<PageShowId> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text(
-                                'your_participant_id_',
-                                style: theme.textTheme.titleLarge,
-                                textAlign: TextAlign.center,
-                              ).tr(),
-                              SizedBox(height: layoutProperties.edgeInsets),
-                              OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  side: BorderSide(
-                                    color: theme.primaryColor,
-                                    width: 2,
-                                  ),
-                                ),
-                                onPressed: _copyId,
-                                child: Padding(
-                                  padding: EdgeInsets.all(
-                                    layoutProperties.edgeInsets,
-                                  ),
-                                  child: Text(id!.id),
-                                ),
-                              ),
+                              _buildIdentifiersSection(theme, layoutProperties),
                               SizedBox(height: layoutProperties.edgeInsets * 3),
-                              Text(
-                                'your_mnemonic_',
-                                style: theme.textTheme.titleLarge,
-                                textAlign: TextAlign.center,
-                              ).tr(),
-                              SizedBox(height: layoutProperties.edgeInsets),
-                              OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  side: BorderSide(
-                                    color: theme.primaryColor,
-                                    width: 2,
-                                  ),
-                                ),
-                                onPressed: _copyMnemonic,
-                                child: Padding(
-                                  padding: EdgeInsets.all(
-                                    layoutProperties.edgeInsets,
-                                  ),
-                                  child: WrapSuper(
-                                    spacing: layoutProperties.edgeInsets,
-                                    lineSpacing: layoutProperties.edgeInsets,
-                                    alignment: WrapSuperAlignment.center,
-                                    children: id!.mnemonic
-                                        .split(' ')
-                                        .map((w) => Text(w))
-                                        .toList(growable: false),
-                                  ),
-                                ),
-                              ),
-                              SizedBox(height: layoutProperties.edgeInsets * 3),
-                              Text(
-                                'your_qr_',
-                                style: theme.textTheme.titleLarge,
-                                textAlign: TextAlign.center,
-                              ).tr(),
-                              SizedBox(height: layoutProperties.edgeInsets),
-                              QrImageView(
-                                data: id!.id,
-                                version: QrVersions.auto,
-                                size: qrSize,
-                                dataModuleStyle: QrDataModuleStyle(
-                                  color: theme.colorScheme.secondary,
-                                ),
-                                eyeStyle: QrEyeStyle(
-                                  color: theme.colorScheme.secondary,
-                                  eyeShape: QrEyeShape.square,
-                                ),
-                              ),
+                              _buildQrSection(theme, layoutProperties, qrSize),
                             ],
                           );
                         },
@@ -176,6 +144,99 @@ class _PageShowIdState extends State<PageShowId> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildIdentifiersSection(
+    ThemeData theme,
+    LayoutProperties layoutProperties,
+  ) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          'your_participant_id_',
+          style: theme.textTheme.titleLarge,
+          textAlign: TextAlign.center,
+        ).tr(),
+        SizedBox(height: layoutProperties.edgeInsets),
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            side: BorderSide(
+              color: theme.primaryColor,
+              width: 2,
+            ),
+          ),
+          onPressed: _copyId,
+          child: Padding(
+            padding: EdgeInsets.all(layoutProperties.edgeInsets),
+            child: Text(
+              id!.id,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+        SizedBox(height: layoutProperties.edgeInsets * 3),
+        Text(
+          'your_mnemonic_',
+          style: theme.textTheme.titleLarge,
+          textAlign: TextAlign.center,
+        ).tr(),
+        SizedBox(height: layoutProperties.edgeInsets),
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            side: BorderSide(
+              color: theme.primaryColor,
+              width: 2,
+            ),
+          ),
+          onPressed: _copyMnemonic,
+          child: Padding(
+            padding: EdgeInsets.all(layoutProperties.edgeInsets),
+            child: WrapSuper(
+              spacing: layoutProperties.edgeInsets,
+              lineSpacing: layoutProperties.edgeInsets,
+              alignment: WrapSuperAlignment.center,
+              children: id!.mnemonic
+                  .split(' ')
+                  .map((w) => Text(w))
+                  .toList(growable: false),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildQrSection(
+    ThemeData theme,
+    LayoutProperties layoutProperties,
+    double qrSize,
+  ) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          'your_qr_',
+          style: theme.textTheme.titleLarge,
+          textAlign: TextAlign.center,
+        ).tr(),
+        SizedBox(height: layoutProperties.edgeInsets),
+        QrImageView(
+          data: id!.id,
+          version: QrVersions.auto,
+          size: qrSize,
+          dataModuleStyle: QrDataModuleStyle(
+            color: theme.colorScheme.secondary,
+          ),
+          eyeStyle: QrEyeStyle(
+            color: theme.colorScheme.secondary,
+            eyeShape: QrEyeShape.square,
+          ),
+        ),
+      ],
     );
   }
 

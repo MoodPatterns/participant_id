@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../enums/nav_drawer_enum.dart';
 import '../utils/const/app_data.dart';
+import '../widgets/adaptive_scaffold.dart';
 import '../widgets/card_more_apps.dart';
-import '../widgets/nav_drawer.dart';
 import '../widgets/page_body.dart';
 
 class PageMoreApps extends StatefulWidget {
@@ -28,31 +28,18 @@ class _PageMoreAppsState extends State<PageMoreApps> {
     final mq = MediaQuery.of(context);
     final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: Builder(
-          builder: (context) => IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
-        ),
-        title: const Text('more_apps').tr(),
-      ),
-      drawer: const NavDrawer(
-        selected: NavDrawerEnum.moreApps,
-      ),
-      body: SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.all(layoutProperties.edgeInsets),
-          child: PageBody(
-            constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
+    return AdaptiveScaffold(
+      selected: NavDrawerEnum.moreApps,
+      title: const Text('more_apps').tr(),
+      body: Padding(
+        padding: EdgeInsets.all(layoutProperties.edgeInsets),
+        child: PageBody(
+          constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
+          controller: _scrollController,
+          child: SingleChildScrollView(
             controller: _scrollController,
-            child: SingleChildScrollView(
-              controller: _scrollController,
-              child: CardMoreApps(
-                edgeInsets: layoutProperties.edgeInsets,
-              ),
+            child: CardMoreApps(
+              edgeInsets: layoutProperties.edgeInsets,
             ),
           ),
         ),

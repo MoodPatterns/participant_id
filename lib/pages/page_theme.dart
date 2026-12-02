@@ -7,7 +7,7 @@ import '../enums/nav_drawer_enum.dart';
 import '../utils/const/app_color.dart';
 import '../utils/const/app_data.dart';
 import '../utils/controllers/theme_controller.dart';
-import '../widgets/nav_drawer.dart';
+import '../widgets/adaptive_scaffold.dart';
 import '../widgets/page_body.dart';
 import '../widgets/theme_popup_menu.dart';
 
@@ -33,56 +33,42 @@ class _PageThemeState extends State<PageTheme> {
     final mq = MediaQuery.of(context);
     final layoutProperties = AppData.layoutProperties(mq.size.width);
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: Builder(
-          builder: (context) => // Ensure Scaffold is in context
-              IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
-        ),
-        title: const Text('app_name').tr(),
-      ),
-      drawer: const NavDrawer(
-        selected: NavDrawerEnum.theme,
-      ),
-      body: SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.all(layoutProperties.edgeInsets),
-          child: PageBody(
-            constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
+    return AdaptiveScaffold(
+      selected: NavDrawerEnum.theme,
+      title: const Text('app_name').tr(),
+      body: Padding(
+        padding: EdgeInsets.all(layoutProperties.edgeInsets),
+        child: PageBody(
+          constraints: BoxConstraints(maxWidth: layoutProperties.maxWidth),
+          controller: _scrollController,
+          child: SingleChildScrollView(
             controller: _scrollController,
-            child: SingleChildScrollView(
-              controller: _scrollController,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    'theme',
-                    style: theme.textTheme.titleLarge,
-                  ).tr(),
-                  // A 3-way theme toggle switch that shows the scheme.
-                  FlexThemeModeSwitch(
-                    themeMode: GetIt.I<ThemeController>().themeMode,
-                    onThemeModeChanged: GetIt.I<ThemeController>().setThemeMode,
-                    flexSchemeData:
-                        AppColor.schemes[GetIt.I<ThemeController>().schemeIndex],
-                    optionButtonBorderRadius:
-                        GetIt.I<ThemeController>().useSubThemes ? 12 : 4,
-                    buttonOrder: FlexThemeModeButtonOrder.lightSystemDark,
-                  ),
-                  SizedBox(height: layoutProperties.edgeInsets),
-                  // Theme popup menu button to select color scheme.
-                  ThemePopupMenu(
-                    contentPadding: EdgeInsets.zero,
-                    schemeIndex: GetIt.I<ThemeController>().schemeIndex,
-                    onChanged: GetIt.I<ThemeController>().setSchemeIndex,
-                  ),
-                ],
-              ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'theme',
+                  style: theme.textTheme.titleLarge,
+                ).tr(),
+                // A 3-way theme toggle switch that shows the scheme.
+                FlexThemeModeSwitch(
+                  themeMode: GetIt.I<ThemeController>().themeMode,
+                  onThemeModeChanged: GetIt.I<ThemeController>().setThemeMode,
+                  flexSchemeData:
+                      AppColor.schemes[GetIt.I<ThemeController>().schemeIndex],
+                  optionButtonBorderRadius:
+                      GetIt.I<ThemeController>().useSubThemes ? 12 : 4,
+                  buttonOrder: FlexThemeModeButtonOrder.lightSystemDark,
+                ),
+                SizedBox(height: layoutProperties.edgeInsets),
+                // Theme popup menu button to select color scheme.
+                ThemePopupMenu(
+                  contentPadding: EdgeInsets.zero,
+                  schemeIndex: GetIt.I<ThemeController>().schemeIndex,
+                  onChanged: GetIt.I<ThemeController>().setSchemeIndex,
+                ),
+              ],
             ),
           ),
         ),

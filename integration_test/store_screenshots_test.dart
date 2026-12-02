@@ -218,15 +218,16 @@ void main() {
     );
     await shoot('02_show_id');
 
-    // ---- 06 Theme: Open drawer -> Theme settings ----
+    // ---- 06 Theme: Navigate via Drawer (compact) or NavigationRail (wide) ----
     await tapBottomButton(tester); // Finish -> returns to PageStart
     final menuButton = find.byIcon(Icons.menu);
-    expect(menuButton, findsOneWidget);
-    await tester.tap(menuButton);
-    await settle(tester, milliseconds: 600);
-    final themeTile = find.byIcon(Icons.palette_outlined);
-    expect(themeTile, findsOneWidget);
-    await tester.tap(themeTile);
+    if (menuButton.evaluate().isNotEmpty) {
+      await tester.tap(menuButton);
+      await settle(tester, milliseconds: 600);
+    }
+    final themeDestination = find.byIcon(Icons.palette_outlined);
+    expect(themeDestination, findsOneWidget);
+    await tester.tap(themeDestination);
     await settle(tester, milliseconds: 900);
     await shoot('06_theme');
 
