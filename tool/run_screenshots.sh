@@ -125,6 +125,7 @@ EMULATOR_BIN=""
 STARTED_ANDROID_SERIALS=()
 CURRENT_ANDROID_SERIAL=""
 CURRENT_ANDROID_STARTED=0
+DID_CAPTURE=0
 
 resolve_sdk_tool() {
   local name="$1" rel="$2"
@@ -158,7 +159,19 @@ cleanup_emulators() {
     done
   fi
 }
-trap cleanup_emulators EXIT
+cleanup_artifacts() {
+  if [ "$DID_CAPTURE" -eq 1 ]; then
+    echo "== Cleaning up temporary build artifacts =="
+    rm -rf .dart_tool/flutter_build
+    rm -f build/flutter_driver_commands_*.log build/integration_response_data.json
+  fi
+}
+
+cleanup() {
+  cleanup_emulators
+  cleanup_artifacts
+}
+trap cleanup EXIT
 
 list_running_emulator_serials() {
   "$ADB_BIN" devices | awk 'NR>1 && $2=="device" && $1 ~ /^emulator-/ {print $1}'
@@ -307,6 +320,7 @@ capture_ios() {
   echo "== Capturing $device_type / $locale =="
   xcrun simctl boot "$device_id" 2>/dev/null || true
   xcrun simctl bootstatus "$device_id" -b >/dev/null
+  DID_CAPTURE=1
   flutter drive \
     --driver=test_driver/integration_test.dart \
     --target=integration_test/store_screenshots_test.dart \
@@ -319,6 +333,7 @@ capture_ios() {
 capture_android() {
   local serial="$1" device_type="$2" locale="$3"
   echo "== Capturing $device_type ($serial) / $locale =="
+  DID_CAPTURE=1
   flutter drive \
     --driver=test_driver/integration_test.dart \
     --target=integration_test/store_screenshots_test.dart \
@@ -395,6 +410,12 @@ if [ "$SYNC" -eq 1 ]; then
     python3 tool/screenshots/sync_screenshots.py --foldable-only
   else
     python3 tool/screenshots/sync_screenshots.py
+  fi
+
+  if [ "$DO_IOS" -eq 1 ]; then
+    echo "== Removing intermediate frameit staging directories =="
+    [ "$DO_IPHONE" -eq 1 ] && rm -rf screenshots/iphone
+    [ "$DO_IPAD" -eq 1 ] && rm -rf screenshots/ipad
   fi
 fi
 
